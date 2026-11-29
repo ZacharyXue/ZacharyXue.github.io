@@ -117,6 +117,32 @@ article code {
 article strong { color: var(--text-color); }
 article hr { border: none; border-top: 1px solid var(--border-color); margin: 2rem 0; }
 
+/* ===== 正文折叠块（补课/旁注） ===== */
+article details.aside-fold {
+  margin: 1.4rem 0 1.6rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 7%, transparent);
+  border-radius: 4px;
+}
+article details.aside-fold > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-color);
+  list-style: none;
+  user-select: none;
+}
+article details.aside-fold > summary::-webkit-details-marker { display: none; }
+article details.aside-fold > summary::before {
+  content: "▸ ";
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+article details.aside-fold[open] > summary::before { content: "▾ "; }
+article details.aside-fold[open] > summary { margin-bottom: 0.9rem; }
+article details.aside-fold > *:last-child { margin-bottom: 0; }
+article details.aside-fold pre { margin-top: 0.6rem; }
+
 /* ===== 代码块 ===== */
 article pre {
   position: relative;

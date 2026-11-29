@@ -158,6 +158,81 @@ Headless Service（clusterIP: None）
 
 `clusterIP: None` 的 Service 不会分配虚拟 IP，kube-proxy 不为它写任何规则，DNS 直接返回后端列表。配合**不带 selector 的手工 Endpoints**，可以把流量精确指向任意地址，甚至集群外的地址。
 
+<details class="aside-fold">
+<summary>展开补课：headless Service 和普通 Service 到底差在哪</summary>
+
+**一句话区别**
+
+Service 的"头"就是那个虚拟 IP（ClusterIP）。**headless 就是把这个头砍掉：**
+
+- 普通 Service = 一个**入口**（VIP），背后是谁由**内核**决定，调用方看不见、也插不上手
+- headless Service = 一份**名单**（真实地址列表），背后是谁由**调用方**自己决定
+
+官方原话（Service → Headless Services）：*"A headless Service allows a client to connect to whichever Pod it prefers, directly. Services that are headless don't configure routes and packet forwarding using virtual IP addresses and proxies; instead, headless Services report the endpoints' addresses to the client."*
+
+**创建时，集群里实际发生了什么**
+
+普通 Service：
+
+```text
+kubectl apply  → apiserver 从 service-cluster-ip-range 分配一个地址
+               → spec.clusterIP: 10.96.14.37
+kube-proxy     → 每个节点写规则：目的地址 == ClusterIP 的包 → DNAT → 某个 PodIP:Port
+               → 建连那一刻 conntrack 记下表项，这条连接后续都按表项走
+```
+
+这块地址不属于任何网卡、默认不响应 ICMP、集群外不可达。它唯一的存在意义是**给 kube-proxy 的规则提供一个匹配条件**——所以叫"虚拟"IP。
+
+headless Service：
+
+```text
+kubectl apply  → spec.clusterIP: None，不分配地址
+kube-proxy     → 跳过这个 Service，一条规则都不写
+DNS            → 这个名字不再返回 1 条记录，而是返回每个 ready endpoint 的真实 IP
+```
+
+**此时已经没有任何一层在做"选后端"了**——选择权完整地交回调用方。
+
+**DNS 视角最直观**（示意输出）
+
+```text
+# 普通 Service：永远 1 条，给的是 VIP
+$ dig +short runner-svc.default.svc.cluster.local
+10.96.14.37
+
+# headless：每个 ready endpoint 一条，给的是 Pod 自己的 IP
+$ dig +short runner-hl.default.svc.cluster.local
+10.244.1.5
+10.244.2.9
+```
+
+**并排对照**
+
+| | 普通 Service | headless |
+|---|---|---|
+| 分配虚拟 IP | 有 | 无 |
+| kube-proxy 写转发规则 | 写 | 不写 |
+| DNS 返回 | 1 条：VIP | N 条：真实地址 |
+| 谁选后端 | 内核（iptables 随机 / ipvs 调度算法） | 调用方 |
+| 连接路径 | client → VIP → DNAT → Pod（多一跳） | client → Pod（直连） |
+| 后端变了，谁负责让调用方知道 | kube-proxy 改规则，调用方无感 | **调用方自己重新解析** |
+
+**它最常见的三种正经用法**
+
+1. **有状态服务的稳定身份**：StatefulSet + headless，`pod-0.svc` 永远指向 0 号副本。这不是负载均衡，是"点名"。
+2. **客户端自己做负载均衡**：gRPC 的 DNS resolver 拿到地址列表后自己轮询或哈希，省掉 VIP 一跳，重试时还能换目标。
+3. **指向任意地址**：Service 不带 selector 时名单由你手写，可以写集群外的 IP——本文用的是这一种的降级形态。
+
+> 时效注：从 Kubernetes v1.33 起 Endpoints API 已正式废弃（读写都会返 warning），而 ingress-nginx 读的一直是 EndpointSlice。今天要做同样的事，应该直接写 EndpointSlice（打上 `kubernetes.io/service-name` 标签），而不是 Endpoints。
+
+**用它之前必须知道的代价**
+
+- **没有健康检查语义**：名单来自 Endpoints/EndpointSlice；你手写的那一份，没有任何探活兜底。
+- **没有免费的"新鲜度"**：普通 Service 后端变了，是 kube-proxy 改规则、调用方无感；headless 下地址变了必须调用方重新解析，而 DNS 缓存（JVM 默认永久缓存、各级 resolver）会把请求钉在一个已经不存在的 IP 上。
+- **只解决"打到谁"，不解决"打过去之后"**：连接建立得再准，配置一 reload 照样掐断——这正是第三层和第四层的事。
+
+</details>
+
 这一版做出来，连接通了。
 
 但代价也埋在这里：
