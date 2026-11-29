@@ -20,6 +20,13 @@ const ogDesc = description || title;
   <title>{title} | Zachary Xue</title>
   {description && <meta name="description" content={description} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <!-- 添加到手机桌面：iOS 认 apple-touch-icon（必须不透明），Android 认 manifest 里的 icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#3498db" />
+  <meta name="application-name" content="Zachary Xue" />
+  <meta name="apple-mobile-web-app-title" content="Zachary Xue" />
 
   <!-- Open Graph / Twitter Card -->
   <meta property="og:site_name" content="Zachary Xue" />
