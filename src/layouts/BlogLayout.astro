@@ -127,23 +127,18 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
   </nav>
 
   {showToc && (
-    <>
-      <aside class="toc-sidebar" id="toc-sidebar" aria-label="目录">
-        <div class="toc-header">
-          <span class="toc-header-title">📑 目录</span>
-          <button class="toc-close" id="toc-close" aria-label="收起目录">×</button>
-        </div>
-        <ul class="toc-list">
-          {toc.map(item => (
-            <li class={`toc-item toc-lv-${item.depth}`}>
-              <a href={`#${item.slug}`}>{item.text}</a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-      <div class="toc-overlay" id="toc-overlay" hidden></div>
-      <button class="toc-toggle" id="toc-toggle" aria-label="展开目录" title="目录">📑</button>
-    </>
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="目录">
+      <div class="toc-header">
+        <span class="toc-header-title">📑 目录</span>
+      </div>
+      <ul class="toc-list">
+        {toc.map(item => (
+          <li class={`toc-item toc-lv-${item.depth}`}>
+            <a href={`#${item.slug}`}>{item.text}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
   )}
 
   <div class="reading-pref" id="reading-pref">
@@ -191,29 +186,18 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
 <script>
   import { enhanceArticle } from '../scripts/article-enhance';
 
-  // ===== 目录：≥1240px 常驻右侧栏；窄屏为左侧悬浮抽屉（展开/收起/遮罩） =====
-  const sidebar = document.getElementById('toc-sidebar');
-  const overlay = document.getElementById('toc-overlay');
-  if (sidebar) {
-    const toggle = document.getElementById('toc-toggle');
-    const close = document.getElementById('toc-close');
-    const open = () => {
-      sidebar.classList.add('open');
-      if (overlay) overlay.hidden = false;
-    };
-    const closeToc = () => {
-      sidebar.classList.remove('open');
-      if (overlay) overlay.hidden = true;
-    };
-    toggle?.addEventListener('click', open);
-    close?.addEventListener('click', closeToc);
-    overlay?.addEventListener('click', closeToc);
-    // 点击目录链接后收起（移动端体验）
-    sidebar.querySelectorAll('.toc-list a').forEach(a => {
-      a.addEventListener('click', closeToc);
+  // ===== 目录：≥1240px 是正文右侧常驻栏；窄屏只用正文顶部的 .toc-inline（无悬浮按钮） =====
+  // 窄屏点目录项后收起折叠块，避免展开的目录把正文顶下去
+  const inlineToc = document.querySelector<HTMLDetailsElement>('.toc-inline');
+  if (inlineToc) {
+    inlineToc.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { inlineToc.open = false; });
     });
+  }
 
-    // ===== 滚动监听：高亮当前阅读的章节 =====
+  const sidebar = document.getElementById('toc-sidebar');
+  if (sidebar) {
+    // ===== 滚动监听：高亮当前阅读的章节（并让高亮项留在右栏可视区） =====
     const links = sidebar.querySelectorAll<HTMLElement>('.toc-list a');
     // 与 CSS 断点保持一致：≥1240px 时目录常驻右侧栏，需要自动跟随滚动
     const wideQuery = window.matchMedia('(min-width: 1240px)');
@@ -407,23 +391,9 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
   /* 锚点跳转时不被顶部导航挡住 */
   .article-body :is(h2, h3, h4) { scroll-margin-top: 72px; }
 
-  /* ===== 左侧固定目录（overlay 抽屉式） ===== */
-  .toc-sidebar {
-    position: fixed;
-    top: 60px;
-    left: 0;
-    bottom: 0;
-    width: 260px;
-    padding: 1.25rem 1rem 2rem 1.4rem;
-    background: var(--bg-color);
-    border-right: 1px solid var(--border-color);
-    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
-    overflow-y: auto;
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    z-index: 40;
-  }
-  .toc-sidebar.open { transform: translateX(0); }
+  /* ===== 目录侧栏：只在宽屏（≥1240px）出现；窄屏用正文顶部的 .toc-inline ===== */
+  /* 手机/平板不再有"边缘悬浮按钮 + 抽屉"：业界（Starlight/Docusaurus/MDN）都是正文顶部折叠目录 */
+  .toc-sidebar { display: none; }
   .toc-header {
     display: flex;
     justify-content: space-between;
@@ -435,16 +405,6 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
     color: var(--text-color);
     font-size: 1rem;
   }
-  .toc-close {
-    background: none;
-    border: none;
-    font-size: 1.3rem;
-    line-height: 1;
-    cursor: pointer;
-    color: var(--text-muted);
-    padding: 0 0.2rem;
-  }
-  .toc-close:hover { color: var(--accent-color); }
   .toc-list {
     list-style: none;
     margin: 0;
@@ -473,38 +433,11 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
   .toc-lv-2 { margin-top: 0.1rem; }
   .toc-lv-3 a { padding-left: 1.2rem; font-size: 0.84rem; }
 
-  /* 遮罩（移动端点空白收起） */
-  .toc-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.35);
-    z-index: 35;
-  }
-
-  /* 展开按钮（悬浮左侧中部） */
-  .toc-toggle {
-    position: fixed;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 30;
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--border-color);
-    border-left: none;
-    border-radius: 0 8px 8px 0;
-    background: var(--bg-color);
-    color: var(--text-muted);
-    font-size: 1rem;
-    cursor: pointer;
-    box-shadow: 1px 1px 6px rgba(0,0,0,0.1);
-    transition: color 0.15s ease;
-  }
-  .toc-toggle:hover { color: var(--accent-color); }
-
-  /* ===== 宽屏桌面（≥1240px）：目录常驻右侧栏，代替左侧抽屉 ===== */
+  /* ===== 宽屏桌面（≥1240px）：目录常驻右侧栏 ===== */
   @media (min-width: 1240px) {
     .toc-sidebar {
+      display: block;
+      position: fixed;
       top: 84px;
       left: auto;
       right: calc((100vw - var(--max-width)) / 2 - 240px);
@@ -524,11 +457,8 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
     }
     .toc-header { margin-bottom: 0.5rem; padding-left: 0.45rem; }
     .toc-header-title { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; color: var(--text-muted); }
-    .toc-close { display: none; }
     .toc-item a { font-size: 0.85rem; line-height: 1.45; padding: 0.24rem 0.45rem; }
     .toc-lv-3 a { font-size: 0.8rem; padding-left: 1.05rem; }
-    /* 常驻模式不需要抽屉的遮罩与悬浮按钮 */
-    .toc-overlay, .toc-toggle { display: none; }
     /* 目录已在右栏常驻，正文顶部的折叠目录属重复信息 */
     .toc-inline { display: none; }
   }
