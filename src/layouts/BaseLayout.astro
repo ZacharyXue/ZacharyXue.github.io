@@ -19,8 +19,9 @@ const ogDesc = description || title;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} | Zachary Xue</title>
   {description && <meta name="description" content={description} />}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- 图标统一用 R2-D2（PNG 位图；浏览器标签页、iOS 主屏、Android 都是同一张） -->
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <!-- 添加到手机桌面：iOS 认 apple-touch-icon（必须不透明），Android 认 manifest 里的 icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />

@@ -151,7 +151,8 @@ def parse_gradient(spec):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('source', nargs='?', default=os.path.join(PUBLIC, 'favicon.svg'))
+    # 默认源图：仓库里留档的图标原图（public/favicon.svg 已删除，图标统一走位图）
+    ap.add_argument('source', nargs='?', default=os.path.join(ROOT, 'assets', 'icon-source.jpg'))
     ap.add_argument('--crop', default=None, help='源图像素裁切 "L,T,R,B"')
     ap.add_argument('--key-white', action='store_true', help='泛洪去白底（源图主体需有闭合描边）')
     ap.add_argument('--bg', default=None, help='纯色底，默认取主色均值')
@@ -204,6 +205,13 @@ def main():
         # iOS 不吃 alpha，统一拍平成 RGB
         im.convert('RGB').save(path, 'PNG', optimize=True)
         print(f'  写出 {name:26s} {im.size[0]}×{im.size[1]}')
+
+    # 根目录 favicon.ico 兜底：没写 icon link 的页面（如 public/exports/ 里的自包含看板）
+    # 浏览器会自动请求它，否则显示默认地球图标
+    ico = build(64, 0.0, shift=0.0).convert('RGB')
+    ico.save(os.path.join(PUBLIC, 'favicon.ico'), format='ICO',
+             sizes=[(16, 16), (24, 24), (32, 32), (48, 48)])
+    print('  写出 favicon.ico                16/24/32/48 多尺寸')
 
     manifest = {
         'name': args.name,
