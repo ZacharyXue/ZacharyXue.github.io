@@ -7,6 +7,7 @@
 #   --gradient  站点品牌蓝渐变做底（maskable 需要满幅底）
 #   --pad 0.07  常规图标留白；maskable 由脚本固定 0.14
 #   --shift-y   半身裁切会让构图偏下，上移 2%
+#   --favicon-crop  标签页 16/32px 用「头+肩」特写（全身图在 16px 下糊成方块）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY="$(command -v python3)"
@@ -17,5 +18,6 @@ PY="$(command -v python3)"
   --gradient "#3498db,#2c3e50" \
   --pad 0.07 \
   --shift-y -0.02 \
+  --favicon-crop 300,5,1030,735 \
   --display browser
 echo "图标已更新；记得 npm run build 验证。"

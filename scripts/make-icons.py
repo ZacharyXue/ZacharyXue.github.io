@@ -159,6 +159,8 @@ def main():
     ap.add_argument('--gradient', default=None, help='对角渐变底 "#c1,#c2"，优先于 --bg')
     ap.add_argument('--pad', type=float, default=0.04, help='常规图标四周留白比例')
     ap.add_argument('--shift-y', type=float, default=0.0, help='主体垂直微调，-0.03 = 上移 3%%（构图偏下时用）')
+    ap.add_argument('--favicon-crop', default=None,
+                    help='标签页图标专用裁切 "L,T,R,B"（16/32px 下全身图会糊，可用头部特写）；不填则同 --crop')
     ap.add_argument('--name', default='Zachary Xue · 技术笔记')
     ap.add_argument('--short-name', default='Zachary Xue')
     ap.add_argument('--theme', default='#3498db')
@@ -179,13 +181,23 @@ def main():
         src = key_white(src)
         print('  去白底（四角泛洪）')
 
+    fav_src = src
+    if args.favicon_crop:
+        l, t, r, b = [int(x) for x in args.favicon_crop.split(',')]
+        # 从原始（未裁切的）图重新取，避免二次裁切坐标混淆
+        raw = load_source(args.source)
+        if args.key_white:
+            raw = key_white(raw)
+        fav_src = raw.crop((l, t, r, b))
+        print(f'  标签页图标单独裁切 → {(r - l, b - t)}')
+
     solid = args.bg or '#%02x%02x%02x' % mean_color(src)
     gradient = parse_gradient(args.gradient)
 
-    def build(size, pad, shift=None):
+    def build(size, pad, shift=None, source=None):
         # 32px 兜底图标不做垂直微调：那里没有留白，上移会把头顶顶到边
         sy = args.shift_y if shift is None else shift
-        out = fit(src, size, make_bg(size, solid, gradient), pad, sy)
+        out = fit(source or src, size, make_bg(size, solid, gradient), pad, sy)
         if size <= 48:
             # 小尺寸缩下去必糊，轻微锐化能救回一点边缘（32px 只用于老浏览器兜底）
             from PIL import ImageFilter
@@ -198,7 +210,7 @@ def main():
         'icon-512.png': build(512, args.pad),
         # maskable：主体只占 72%，稳稳落在 80% 安全圆内（贴边会被系统裁掉）
         'icon-maskable-512.png': build(512, 0.14),
-        'favicon-32.png': build(32, 0.0, shift=0.0),
+        'favicon-32.png': build(32, 0.0, shift=0.0, source=fav_src),
     }
     for name, im in outputs.items():
         path = os.path.join(PUBLIC, name)
@@ -208,7 +220,7 @@ def main():
 
     # 根目录 favicon.ico 兜底：没写 icon link 的页面（如 public/exports/ 里的自包含看板）
     # 浏览器会自动请求它，否则显示默认地球图标
-    ico = build(64, 0.0, shift=0.0).convert('RGB')
+    ico = build(64, 0.0, shift=0.0, source=fav_src).convert('RGB')
     ico.save(os.path.join(PUBLIC, 'favicon.ico'), format='ICO',
              sizes=[(16, 16), (24, 24), (32, 32), (48, 48)])
     print('  写出 favicon.ico                16/24/32/48 多尺寸')
