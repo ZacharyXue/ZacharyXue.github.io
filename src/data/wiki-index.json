@@ -389,6 +389,20 @@
   {
     "domain": "cloud-native",
     "domainLabel": "云原生",
+    "slug": "observability-signal-selection",
+    "title": "可观测信号取舍与 Trace 成立条件",
+    "summary": "三种信号的成本递增、信息密度递减，所以取舍不是\"多接几个\"，而是\"从便宜的层发现、往贵的层钻取\"；而一条 trace 能不能成立，只取决于三件事：同一 trace_id、parent 链成树、跨进程传播不断。",
+    "tags": [
+      "可观测性",
+      "监控",
+      "trace",
+      "SLO"
+    ],
+    "updated": "2026-11-29"
+  },
+  {
+    "domain": "cloud-native",
+    "domainLabel": "云原生",
     "slug": "proxy-as-pipeline",
     "title": "代理是管道不是解析器",
     "summary": "代理的稳定性来自「不解析业务报文」——只搬运字节，就与协议演进彻底解耦；一旦开始解析，就被绑到某个协议版本上，从此跟着上游跑。",
@@ -616,6 +630,19 @@
       "读书"
     ],
     "updated": "2026-09-07"
+  },
+  {
+    "domain": "soft-skills",
+    "domainLabel": "读书软技能",
+    "slug": "decision-investigation-checklist",
+    "title": "重大决定调查清单（先调查后结论）",
+    "summary": "结论的位置决定它含不含新信息——结论若在调查之前，调查就退化成「给已知答案找旁证」，信息增量 = 0。所以重大决定的正确顺序不是「先想清楚再验证」，而是「先固定结论 → 写证伪条件 → 找能排除其他假设的观测 → 让结论自己长出来」。",
+    "tags": [
+      "方法论",
+      "读书",
+      "效率"
+    ],
+    "updated": "2026-11-27"
   },
   {
     "domain": "stocks",

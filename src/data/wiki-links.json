@@ -180,6 +180,16 @@
         "href": "/wiki/cloud-native/linux-ops-heuristics"
       }
     ],
+    "observability-skeleton": [
+      {
+        "key": "cloud-native/observability-signal-selection",
+        "title": "可观测信号取舍与 Trace 成立条件",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "observability-signal-selection",
+        "href": "/wiki/cloud-native/observability-signal-selection"
+      }
+    ],
     "volcano调度笔记": [
       {
         "key": "cloud-native/volcano-scheduling",
@@ -436,6 +446,13 @@
         "slug": "linux-ops-commands",
         "title": "Linux 运维常用命令速查手册",
         "href": "/blog/linux-ops-commands"
+      }
+    ],
+    "cloud-native/observability-signal-selection": [
+      {
+        "slug": "observability-skeleton",
+        "title": "可观测性的骨架：先有契约，才有信号",
+        "href": "/blog/observability-skeleton"
       }
     ],
     "cloud-native/volcano-scheduling": [
@@ -970,6 +987,14 @@
         "href": "/wiki/cloud-native/long-connection-lifecycle"
       },
       {
+        "key": "cloud-native/observability-signal-selection",
+        "title": "可观测信号取舍与 Trace 成立条件",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "observability-signal-selection",
+        "href": "/wiki/cloud-native/observability-signal-selection"
+      },
+      {
         "key": "cloud-native/websocket-protocol",
         "title": "WebSocket 协议机制",
         "domain": "cloud-native",
@@ -1010,6 +1035,14 @@
         "domainLabel": "云原生",
         "slug": "go-context-subprocess",
         "href": "/wiki/cloud-native/go-context-subprocess"
+      },
+      {
+        "key": "cloud-native/observability-signal-selection",
+        "title": "可观测信号取舍与 Trace 成立条件",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "observability-signal-selection",
+        "href": "/wiki/cloud-native/observability-signal-selection"
       },
       {
         "key": "cloud-native/volcano-scheduling",
@@ -1638,6 +1671,14 @@
         "href": "/wiki/cloud-native/long-connection-lifecycle"
       },
       {
+        "key": "cloud-native/observability-signal-selection",
+        "title": "可观测信号取舍与 Trace 成立条件",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "observability-signal-selection",
+        "href": "/wiki/cloud-native/observability-signal-selection"
+      },
+      {
         "key": "cloud-native/proxy-as-pipeline",
         "title": "代理是管道不是解析器",
         "domain": "cloud-native",
@@ -1880,6 +1921,14 @@
         "domainLabel": "LLM 工程",
         "slug": "rubric-based-judge",
         "href": "/wiki/llm-eng/rubric-based-judge"
+      },
+      {
+        "key": "soft-skills/decision-investigation-checklist",
+        "title": "重大决定调查清单（先调查后结论）",
+        "domain": "soft-skills",
+        "domainLabel": "读书软技能",
+        "slug": "decision-investigation-checklist",
+        "href": "/wiki/soft-skills/decision-investigation-checklist"
       }
     ],
     "algorithms/monotonic-queue-sliding-maximum": [
@@ -1988,6 +2037,16 @@
         "domainLabel": "算法范式",
         "slug": "prime-sieve-optimization-ladder",
         "href": "/wiki/algorithms/prime-sieve-optimization-ladder"
+      }
+    ],
+    "soft-skills/critical-conversations": [
+      {
+        "key": "soft-skills/decision-investigation-checklist",
+        "title": "重大决定调查清单（先调查后结论）",
+        "domain": "soft-skills",
+        "domainLabel": "读书软技能",
+        "slug": "decision-investigation-checklist",
+        "href": "/wiki/soft-skills/decision-investigation-checklist"
       }
     ]
   }
