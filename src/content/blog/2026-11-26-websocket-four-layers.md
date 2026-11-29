@@ -277,123 +277,44 @@ flowchart LR
 
 ## 四、第三层：nginx worker —— 240 秒的死刑
 
-### 4.1 配置读死在进程启动时
+前三层的失败都是"打错了人"，这一层的失败是"**人被打死**"。
 
-nginx 的进程模型很简单：
-
-```
-        ┌──────────┐
-        │  master  │   只做管理：读配置、管 worker、处理信号，不处理连接
-        └────┬─────┘
-     ┌───────┼───────┐
-   ┌─▼─┐   ┌─▼─┐   ┌─▼─┐
-   │w1 │   │w2 │   │w3 │   真正干活：accept 连接、跑各自的事件循环
-   └───┘   └───┘   └───┘
-```
-
-关键事实：**配置是 worker 启动时读取并编译进内存结构的**（路由表、upstream 列表）。worker 运行期间不会重读配置文件。
-
-所以"能不能不改配置、只更新后端列表"这个需求，**OSS nginx 自己做不到**。这是架构决定的，不是版本问题——Envoy 用 xDS、HAProxy 用 runtime API 都能运行时更新 upstream 而进程不动，nginx 的原生模型里没有这个概念。
-
-### 4.2 reload 不是重启，是新老并存
+### 4.1 长连接绑死在一个进程上
 
 ```
-1. controller 生成新 nginx.conf
-2. 向 master 发 HUP 信号
-3. master 校验新配置 → 起新 worker（读新配置）→ 新 worker 开始 accept 新连接
-4. master 告诉旧 worker：**停止 accept 新连接，但把手上的存量连接服务完**
-   ↓ 此刻两条时间线并行：
-   · 新 worker 接管所有新流量
-   · 旧 worker 进入 "worker process is shutting down"，端着存量长连接继续跑
-5. 存量连接陆续结束 → 旧 worker 变空 → 自然退出
-6. **只要还有一条连接不放，旧 worker 就死不掉**
+一条 TCP 连接的 fd 属于某一个 worker 的 epoll
+状态机、缓冲区都在那个进程的内存里 → 连接没法在进程之间搬家
 ```
 
-正常 HTTP 场景下这个设计很优雅：请求-响应几毫秒就结束，旧 worker 很快就空了。
+对照记这一句：**数据可以复制，连接不能复制。** session 是一段字节，放 Redis 谁都能读；连接是内核里的 socket 对象，只在这一个内核里存在。
 
-**但长连接不是。** 一条 WebSocket 只要用户还开着终端，就不会自己结束。
+**所以 graceful shutdown 在长连接面前天然无解**——旧进程只有两条路：等它自己结束，或者强制结束它。
 
-### 4.3 为什么连接搬不走
+### 4.2 而 nginx 换配置，只能换进程
 
-旧 worker 为什么不能把连接"交接"给新 worker？
+配置在 worker 启动时被编译进内存，运行期不重读，所以任何配置变更都只能 reload：
 
 ```
-一条 TCP 连接的 fd 属于某一个 worker 的 epoll 实例
-协议状态机、读写缓冲区都在那个 worker 的进程内存里
+新 worker 起来接管新连接
+旧 worker 停 accept，把手上的存量连接服务完
+   ↓ 存量连接不放，旧 worker 就死不掉
+worker_shutdown_timeout（默认 240 秒）到点
    ↓
-连接没法在进程之间搬家
+强制关闭旧 worker 身上所有还开着的连接
 ```
 
-这里有个容易被混淆的对照：**数据可以复制，连接不能复制。**
+正常 HTTP 请求几毫秒就结束，旧 worker 很快空了——这个设计很优雅。**但 WebSocket 不会自己结束。**
 
-- session 数据是一段字节，可以放 Redis，任何进程都能读 → 所以"状态外置"能解决**路由**问题
-- TCP 连接是内核里的一个 socket 对象（四元组 + 缓冲区 + 状态机），只在"这一个内核"里存在 → 所以"连接迁移"解决不了
-
-这就决定了：**graceful shutdown 在长连接面前天然无解**。旧 worker 只有两条路——等它自己结束，或者强制结束它。
-
-### 4.4 到点处决：worker_shutdown_timeout
-
-nginx 官方对 `worker_shutdown_timeout` 的定义：
-
-> Configures a timeout for a graceful shutdown of worker processes. **When the time expires, nginx will try to close all the connections currently open** to facilitate shutdown.
-
-而 ingress-nginx 把这个值默认设成了 **240 秒**。
-
-```mermaid
-sequenceDiagram
-    participant C as 客户端
-    participant W1 as 旧 worker
-    participant W2 as 新 worker
-    C->>W1: 建立 WebSocket 连接
-    Note over W1: 持有一条长连接
-    Note over W2: reload 发生，新 worker 上线
-    W1--xW2: 存量连接无法迁移
-    Note over W1: 进入 shutting down，等连接自己结束
-    Note over W1: 240s 到点
-    W1-->>C: 强制关闭（无 Close 帧）
-```
-
-**完整因果链**：
+### 4.3 于是断连时长变成了一个可计算的量
 
 ```
-每个 job 建一条新路由（Ingress 资源）
-   → controller 重建 model → reload
-   → 旧 worker 进入 graceful shutdown，端着你的 WebSocket
-   → 240s 到点 → 强制关闭它身上所有还开着的连接
-   → 长连接被杀
+断开时刻 = 最近一次 reload 的时刻 + 240 秒
 ```
 
-### 4.5 为什么"3 到 5 分钟"这么准
+reload 极其密集（每个 job 一条路由），连接建立后几乎立刻赶上下一次 reload，于是时长稳定收敛在 240 秒。**它不是被闲置回收，是被到点处决**——与活跃度无关，加心跳没用。
 
-断开时刻的公式是：
-
-**断开时刻 = 最近一次 reload 的时刻 + 240 秒**
-
-而我们的 reload 极其密集——每个 job 一条新路由，job 源源不断。所以一条新连接建立后，几乎立刻就会赶上下一次 reload。连接从建立到被杀的时间，就稳定收敛在 240 秒附近。
-
-**"消耗的时长与活跃度无关"**——这条特征非常关键：它不是"太久没说话被回收"，是"到点被处决"。应用层加心跳、加 ping/pong，一点用都没有。
-
-### 4.6 一个反直觉的细节：改后端不杀，加路由才杀
-
-ingress-nginx 其实已经做了很多优化。它内嵌 Lua，把后端列表放在共享内存里：
-
-```
-Endpoint / EndpointSlice 变化
-   → 不走 reload，而是 HTTP POST 给 nginx 内部的 Lua handler
-   → 写入 shared dict
-   → balancer_by_lua 每次选后端时实时读共享内存
-   → worker 进程完全不动，长连接毫发无伤
-```
-
-**但这条路只对 Endpoints 开放。** Ingress 资源本身的变化（host、path、annotation、TLS）仍然要重新生成配置文件，那就必须 reload。
-
-所以出现了一个很反直觉的结论：
-
-> **「改后端地址」不杀连接，「加一条路由」杀连接。**
-
-而"每个任务创建一条动态路由"的模式，恰好踩在唯一无法热更的那一类变更上。
-
----
+> 这一层的完整机制（为什么 nginx 不能就地改配置、reload 全过程、reload 触发条件、10 分钟自查清单）单独一篇展开：
+> [《ingress-nginx 为什么会在 240 秒后杀掉你的 WebSocket》](/blog/ingress-nginx-kills-websocket-240s)
 
 ## 五、第四层：WebSocket —— 101 之后没人能撒手
 
