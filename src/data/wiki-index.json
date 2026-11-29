@@ -301,6 +301,19 @@
   {
     "domain": "cloud-native",
     "domainLabel": "云原生",
+    "slug": "k8s-service-forwarding",
+    "title": "k8s Service 转发机制",
+    "summary": "ClusterIP 是一块从未在网络上\"存在\"过的虚拟地址——它只存在于发起连接那台机器的内核规则里，由 kube-proxy 事先写好，负责把\"目标 = ClusterIP\"的包改写成\"目标 = 某个 Pod IP\"。转发按包进行，不看语义，也不记历史。",
+    "tags": [
+      "k8s",
+      "网络",
+      "架构"
+    ],
+    "updated": "2026-11-14"
+  },
+  {
+    "domain": "cloud-native",
+    "domainLabel": "云原生",
     "slug": "layer2-switching",
     "title": "二层转发与交换机",
     "summary": "一句话本质：交换机是「定向分拣」不是「共享总线」——按目的 MAC 查表转发到对应端口，端口间独立带宽；目的 MAC 决定谁处理，交换机决定谁收到。",

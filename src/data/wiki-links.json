@@ -1162,6 +1162,14 @@
         "href": "/wiki/cloud-native/dind-gitlab-ci"
       },
       {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
+      },
+      {
         "key": "cloud-native/user-kernel-network-path",
         "title": "用户态与内核态的网络路径",
         "domain": "cloud-native",
@@ -1420,6 +1428,14 @@
         "href": "/wiki/cloud-native/dhcp-address-assignment"
       },
       {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
+      },
+      {
         "key": "cloud-native/layer2-switching",
         "title": "二层转发与交换机",
         "domain": "cloud-native",
@@ -1528,6 +1544,14 @@
         "domainLabel": "云原生",
         "slug": "fleeting-plugin-architecture",
         "href": "/wiki/cloud-native/fleeting-plugin-architecture"
+      },
+      {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
       }
     ],
     "cloud-native/fastapi-architecture": [
@@ -1548,7 +1572,43 @@
         "href": "/wiki/cloud-native/proxy-as-pipeline"
       }
     ],
+    "cloud-native/long-connection-lifecycle": [
+      {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
+      },
+      {
+        "key": "cloud-native/websocket-protocol",
+        "title": "WebSocket 协议机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "websocket-protocol",
+        "href": "/wiki/cloud-native/websocket-protocol"
+      }
+    ],
     "cloud-native/websocket-protocol": [
+      {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
+      },
+      {
+        "key": "cloud-native/long-connection-lifecycle",
+        "title": "长连接在中间层的生命周期",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "long-connection-lifecycle",
+        "href": "/wiki/cloud-native/long-connection-lifecycle"
+      }
+    ],
+    "cloud-native/k8s-service-forwarding": [
       {
         "key": "cloud-native/long-connection-lifecycle",
         "title": "长连接在中间层的生命周期",
@@ -1594,16 +1654,6 @@
         "domainLabel": "云原生",
         "slug": "user-kernel-network-path",
         "href": "/wiki/cloud-native/user-kernel-network-path"
-      }
-    ],
-    "cloud-native/long-connection-lifecycle": [
-      {
-        "key": "cloud-native/websocket-protocol",
-        "title": "WebSocket 协议机制",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "websocket-protocol",
-        "href": "/wiki/cloud-native/websocket-protocol"
       }
     ],
     "cloud-native/user-kernel-network-path": [

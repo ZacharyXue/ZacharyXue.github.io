@@ -54,7 +54,70 @@ summary: "长连接穿过负载均衡/入口网关时，会撞上两个完全独
 
 ## 三、ingress-nginx：配置重载如何杀掉长连接（机制全文）
 
-三段机制拼起来才完整：
+### 3.1 nginx 的进程模型：为什么必须"换 worker"
+
+```
+        ┌──────────┐
+        │  master  │   只做管理：读配置、管 worker、处理信号，不处理连接
+        └────┬─────┘
+     ┌───────┼───────┐
+   ┌─▼─┐   ┌─▼─┐   ┌─▼─┐
+   │w1 │   │w2 │   │w3 │   真正干活：accept 连接、跑各自的事件循环（epoll）
+   └───┘   └───┘   └───┘
+```
+
+**关键事实**：配置是 worker **启动时**读取并编译进内存结构的（路由表、upstream 列表）。**worker 运行期间不会重读配置文件。**
+
+→ 所以「不改配置、只改后端列表」这个需求，**OSS nginx 做不到**。这是架构决定的，不是版本问题。对比：Envoy 用 xDS、HAProxy 用 runtime API，都能运行时更新 upstream，**进程不动**。
+
+### 3.2 reload 的完整过程（"新老并存"）
+
+```
+1. controller 生成新 nginx.conf
+2. 向 master 发 HUP 信号
+3. master 校验新配置 → 起新 worker（读新配置）→ 新 worker 开始 accept 新连接
+4. master 指令旧 worker：**停止 accept 新连接，但把手上的存量连接服务完**
+   ↓ 此刻两条时间线并行：
+   · 新 worker 接管所有新流量
+   · 旧 worker 进入 "worker process is shutting down"，端着存量长连接继续跑
+5. 存量连接陆续结束后，旧 worker 变空 → 自然退出
+6. **只要还有一条长连接不放，旧 worker 就死不掉**
+   ↓
+7. worker_shutdown_timeout 到点 → 强制 close 它身上**所有还开着的连接**
+```
+
+### 3.3 为什么连接"搬不走"（graceful shutdown 在长连接上天然无解）
+
+```
+一条 TCP 连接的 fd 属于**某一个** worker 的 epoll 实例
+协议状态机、读写缓冲区都在**那个 worker 的进程内存**里
+   ↓
+连接没法在进程之间"搬家"（不像会话数据可以放 Redis）
+   ↓
+旧 worker 只有两条路：等它自己结束，或者强制结束它
+```
+
+**抽象成一句话**：**数据可复制，连接不可复制。** 数据是一段字节，任何进程都能读；连接是内核里的 socket 对象（四元组 + 缓冲区 + 状态机），只能在"这一个内核"里存在。
+
+### 3.4 Lua 免 reload 的边界（哪些变更能热更，哪些不能）
+
+ingress-nginx 嵌了 Lua（OpenResty），做了一块**共享内存区**存后端列表：
+
+```
+Endpoint / EndpointSlice 变化
+   ↓ controller 不走 reload，而是 HTTP POST 给 nginx 内部的 Lua handler
+   ↓ Lua 把新后端列表写进 shared dict
+   ↓ balancer_by_lua 每次选后端时实时读这块共享内存
+   ↓ worker 进程完全不动 → 长连接毫发无伤 ✅
+```
+
+**但这条路只对 Endpoints 开放。** Ingress 资源本身（host / path / annotation / TLS）的变化仍然要**重新生成配置文件**，那就必须 reload。
+
+> **由此得出一个反直觉的结论**：
+> **「改后端地址」不杀连接，「加一条路由」杀连接。**
+> 所以"每个任务创建一条动态路由"的模式，恰好踩在**唯一无法热更**的那一类变更上。
+
+### 3.5 三段机制拼起来才完整：
 
 **① 什么时候 reload**（ingress-nginx 官方 "When a reload is required"）
 > ① **New Ingress Resource Created** ② TLS 段被加到已有 Ingress ③ 影响 upstream 之外的 annotation 变更 ④ path 增删 ⑤ Ingress/Service/Secret 被删 ⑥ Secret 更新
@@ -127,12 +190,8 @@ ingress-nginx 把它默认设成 **`240s`**。
 ## 相关
 
 - [WebSocket 协议机制](/wiki/cloud-native/websocket-protocol) — 101 升级、Hijack、帧与控制帧、三种关闭形态
+- [k8s Service 转发机制](/wiki/cloud-native/k8s-service-forwarding) — ClusterIP 是虚拟地址、iptables 随机规则、conntrack 定终身、亲和粒度错位、headless 点对点
 - [代理是管道不是解析器](/wiki/cloud-native/proxy-as-pipeline) — 自建代理为什么不解析协议才能与协议解耦
 - [Fleeting 插件架构](/wiki/cloud-native/fleeting-plugin-architecture) — 同一套"有状态 vs 无状态"的权衡在另一个场景的应用
 - [降级即告警](/wiki/cloud-native/alerting-on-degradation) — 兜底让故障静默，长连接重连成功也会掩盖问题
 
-## 原始输出留档（子皓 2026-11-14）
-
-> webshell 之前是不支持上去环境排查的，原因这里需要细讲一下，gitlab runner 在 k8s 中的部署是多个 runner manager副本同时向 gitlab 请求 job，然后获取到 job 的时候会上报到 gitlab 对应的session id。但是因为多个副本共用一个 service，暴露为一个 clb，因此当 gitlab 想要访问 对应job的wss连接时，可能被 service 路由到错误的 runner manager 副本，然后找不到对应的 session。因此我一开始的做法是让 runner 上报session对应的 manager 副本 cluster ip 到 ingress 资源，由 nginx ingress 进行路由，这里是能够成功连接了，但是连接时长维持在三五分钟。因为十分规律，且在 webterminal 中加打印，不是组件逻辑。后续分别加测试，从集群内与job wss连接、从集群内与runner manager连接、集群外脱离前后端界面直接与 clb 连接、去掉clb与nodeport建联，同时学习使用 wireshark抓包检查建联情况。最后定位到是 nginx 侧的断联问题，查询相关资料发现nginx ingress 会定期关闭连接资源，防止资源浪费，导致需要长连接的 websocket 被动触发断联。发现之后便放弃了使用 ingress nginx 的方式，转而采用上报到一个集群服务，然后由这个服务对外暴露ip，然后由这个服务进行路由建立WebSocket连接。
-
-（原文一字未改。本文补的是「240s = worker_shutdown_timeout 默认值 + reload 触发条件」这条精确机制，以及第四节的通用归因流程——当时只查到"nginx 会定期关闭连接"这一层。）

@@ -162,6 +162,9 @@ def collect() -> list[dict]:
         if not d.exists():
             continue
         for f in sorted(d.glob("*.md")):
+            # *.raw.md = 自用的「原始输出留档」（子皓原话，用于区分认知归属），**永不出网**
+            if f.name.endswith(".raw.md"):
+                continue
             text = f.read_text(encoding="utf-8")
             fm, body = split_fm(text)
             pages.append({
