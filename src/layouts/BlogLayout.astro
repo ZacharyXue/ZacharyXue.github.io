@@ -191,7 +191,7 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
 <script>
   import { enhanceArticle } from '../scripts/article-enhance';
 
-  // ===== 左侧目录：展开 / 收起 / 遮罩 / 点击跳转后收起 =====
+  // ===== 目录：≥1240px 常驻右侧栏；窄屏为左侧悬浮抽屉（展开/收起/遮罩） =====
   const sidebar = document.getElementById('toc-sidebar');
   const overlay = document.getElementById('toc-overlay');
   if (sidebar) {
@@ -214,19 +214,37 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
     });
 
     // ===== 滚动监听：高亮当前阅读的章节 =====
-    const links = sidebar.querySelectorAll('.toc-list a');
+    const links = sidebar.querySelectorAll<HTMLElement>('.toc-list a');
+    // 与 CSS 断点保持一致：≥1240px 时目录常驻右侧栏，需要自动跟随滚动
+    const wideQuery = window.matchMedia('(min-width: 1240px)');
     if (links.length) {
       const ids = Array.from(links).map(a => a.getAttribute('href').slice(1));
-      window.addEventListener('scroll', function () {
-        let current = null;
+      const update = () => {
+        let current: string | null = null;
         for (let i = 0; i < ids.length; i++) {
           const el = document.getElementById(ids[i]);
           if (el && el.getBoundingClientRect().top <= 100) current = ids[i];
         }
+        let active: HTMLElement | null = null;
         links.forEach(a => {
-          a.classList.toggle('active', a.getAttribute('href').slice(1) === current);
+          const on = a.getAttribute('href').slice(1) === current;
+          a.classList.toggle('active', on);
+          if (on) active = a;
         });
-      });
+        // 常驻栏：长目录（29 节）滚动时让高亮项始终留在可见范围
+        if (wideQuery.matches && active) {
+          const top = (active as HTMLElement).offsetTop;
+          const bottom = top + (active as HTMLElement).offsetHeight;
+          const viewTop = sidebar.scrollTop;
+          const viewBottom = viewTop + sidebar.clientHeight;
+          if (top < viewTop + 24) sidebar.scrollTop = top - 24;
+          else if (bottom > viewBottom - 24) sidebar.scrollTop = bottom - sidebar.clientHeight + 24;
+        }
+      };
+      // 直接同步更新：每条目录项一次 getBoundingClientRect，成本可忽略；
+      // 不用 rAF 门控（headless/后台标签页 rAF 会被节流，高亮会卡住不更新）
+      window.addEventListener('scroll', update, { passive: true });
+      update();
     }
   }
 
@@ -483,6 +501,37 @@ const mailtoHref = `mailto:${DISCUSS_EMAIL}?subject=${encodeURIComponent(discuss
     transition: color 0.15s ease;
   }
   .toc-toggle:hover { color: var(--accent-color); }
+
+  /* ===== 宽屏桌面（≥1240px）：目录常驻右侧栏，代替左侧抽屉 ===== */
+  @media (min-width: 1240px) {
+    .toc-sidebar {
+      top: 84px;
+      left: auto;
+      right: calc((100vw - var(--max-width)) / 2 - 240px);
+      bottom: auto;
+      width: 220px;
+      max-height: calc(100vh - 120px);
+      padding: 0 0 0 1rem;
+      background: transparent;
+      border-right: none;
+      border-left: 1px solid var(--border-color);
+      box-shadow: none;
+      transform: none;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+    .toc-header { margin-bottom: 0.5rem; padding-left: 0.45rem; }
+    .toc-header-title { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; color: var(--text-muted); }
+    .toc-close { display: none; }
+    .toc-item a { font-size: 0.85rem; line-height: 1.45; padding: 0.24rem 0.45rem; }
+    .toc-lv-3 a { font-size: 0.8rem; padding-left: 1.05rem; }
+    /* 常驻模式不需要抽屉的遮罩与悬浮按钮 */
+    .toc-overlay, .toc-toggle { display: none; }
+    /* 目录已在右栏常驻，正文顶部的折叠目录属重复信息 */
+    .toc-inline { display: none; }
+  }
 
   @media (max-width: 768px) {
     article { padding: 1rem; }
