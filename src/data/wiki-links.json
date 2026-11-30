@@ -345,6 +345,16 @@
         "slug": "critical-conversations",
         "href": "/wiki/soft-skills/critical-conversations"
       }
+    ],
+    "毛选-先调查后结论": [
+      {
+        "key": "soft-skills/decision-investigation-checklist",
+        "title": "重大决定调查清单（先调查后结论）",
+        "domain": "soft-skills",
+        "domainLabel": "读书软技能",
+        "slug": "decision-investigation-checklist",
+        "href": "/wiki/soft-skills/decision-investigation-checklist"
+      }
     ]
   },
   "wikiToBlog": {
@@ -565,6 +575,13 @@
         "slug": "关键对话-读书笔记",
         "title": "《关键对话》读书笔记",
         "href": "/blog/关键对话-读书笔记"
+      }
+    ],
+    "soft-skills/decision-investigation-checklist": [
+      {
+        "slug": "毛选-先调查后结论",
+        "title": "读《毛选》：结论为什么应该出现在调查之后",
+        "href": "/blog/毛选-先调查后结论"
       }
     ],
     "stocks/hailuo-cement": [

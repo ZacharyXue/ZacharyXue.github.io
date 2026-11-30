@@ -2,14 +2,15 @@
 title: "重大决定调查清单（先调查后结论）"
 domain: "soft-skills"
 domainLabel: "读书软技能"
-created: "2026-11-27"
-updated: "2026-11-27"
+created: "2026-11-29"
+updated: "2026-11-29"
 type: "concept"
 tags:
   - "方法论"
   - "读书"
   - "效率"
 sources:
+  - "https://zacharyxue.github.io/blog/毛选-先调查后结论/"
   - "https://weread.qq.com/web/reader/a6732910813abc24eg015675"
 confidence: "high"
 summary: "结论的位置决定它含不含新信息——结论若在调查之前，调查就退化成「给已知答案找旁证」，信息增量 = 0。所以重大决定的正确顺序不是「先想清楚再验证」，而是「先固定结论 → 写证伪条件 → 找能排除其他假设的观测 → 让结论自己长出来」。"
