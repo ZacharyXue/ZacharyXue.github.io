@@ -2,8 +2,8 @@
 title: "重大决定调查清单（先调查后结论）"
 domain: "soft-skills"
 domainLabel: "读书软技能"
-created: "2026-11-29"
-updated: "2026-11-29"
+created: "2026-11-30"
+updated: "2026-11-30"
 type: "concept"
 tags:
   - "方法论"

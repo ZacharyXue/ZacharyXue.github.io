@@ -55,6 +55,19 @@
   {
     "domain": "investing",
     "domainLabel": "投资认知",
+    "slug": "pb-valuation-formula",
+    "title": "PB 估值公式",
+    "summary": "PB 不是市场「给」的，是用 ROE、派息率和你的要求回报算出来的。 四个变量里三个可查可推，剩下唯一要你回答的只有 r。",
+    "tags": [
+      "估值",
+      "红利",
+      "财务分析"
+    ],
+    "updated": "2026-11-30"
+  },
+  {
+    "domain": "investing",
+    "domainLabel": "投资认知",
     "slug": "pseudo-quality-dividend",
     "title": "伪质量红利识别",
     "summary": "「质量因子」选出的高 ROE 白马红利，往往是刚开始走下坡路的伪质量——验证三个怀疑全中就是陷阱。",
@@ -642,7 +655,7 @@
       "读书",
       "效率"
     ],
-    "updated": "2026-11-29"
+    "updated": "2026-11-30"
   },
   {
     "domain": "stocks",

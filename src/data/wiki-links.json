@@ -674,6 +674,14 @@
         "href": "/wiki/investing/financial-quality-verification"
       },
       {
+        "key": "investing/pb-valuation-formula",
+        "title": "PB 估值公式",
+        "domain": "investing",
+        "domainLabel": "投资认知",
+        "slug": "pb-valuation-formula",
+        "href": "/wiki/investing/pb-valuation-formula"
+      },
+      {
         "key": "investing/pseudo-quality-dividend",
         "title": "伪质量红利识别",
         "domain": "investing",
@@ -722,6 +730,14 @@
         "domainLabel": "投资认知",
         "slug": "fund-research-framework",
         "href": "/wiki/investing/fund-research-framework"
+      },
+      {
+        "key": "investing/pb-valuation-formula",
+        "title": "PB 估值公式",
+        "domain": "investing",
+        "domainLabel": "投资认知",
+        "slug": "pb-valuation-formula",
+        "href": "/wiki/investing/pb-valuation-formula"
       },
       {
         "key": "investing/pseudo-quality-dividend",
@@ -834,6 +850,14 @@
         "href": "/wiki/investing/financial-quality-verification"
       },
       {
+        "key": "investing/pb-valuation-formula",
+        "title": "PB 估值公式",
+        "domain": "investing",
+        "domainLabel": "投资认知",
+        "slug": "pb-valuation-formula",
+        "href": "/wiki/investing/pb-valuation-formula"
+      },
+      {
         "key": "investing/real-interest-rate-gold",
         "title": "实际利率与黄金的定价锚",
         "domain": "investing",
@@ -908,6 +932,14 @@
         "href": "/wiki/investing/fund-research-framework"
       },
       {
+        "key": "investing/pb-valuation-formula",
+        "title": "PB 估值公式",
+        "domain": "investing",
+        "domainLabel": "投资认知",
+        "slug": "pb-valuation-formula",
+        "href": "/wiki/investing/pb-valuation-formula"
+      },
+      {
         "key": "investing/pseudo-quality-dividend",
         "title": "伪质量红利识别",
         "domain": "investing",
@@ -974,6 +1006,16 @@
         "domainLabel": "投资认知",
         "slug": "value-trap-vs-reversal",
         "href": "/wiki/investing/value-trap-vs-reversal"
+      }
+    ],
+    "investing/pb-valuation-formula": [
+      {
+        "key": "investing/valuation-anchoring",
+        "title": "估值锚定体系",
+        "domain": "investing",
+        "domainLabel": "投资认知",
+        "slug": "valuation-anchoring",
+        "href": "/wiki/investing/valuation-anchoring"
       }
     ],
     "stocks/renfu-pharma": [
