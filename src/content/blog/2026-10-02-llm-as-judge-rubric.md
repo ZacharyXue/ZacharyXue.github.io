@@ -330,6 +330,19 @@ Rubric：能说出"这条准则位置一致性 96%、那条只有 50%" → 把�
 - **harness 决定可交付性**：LLM 的能力上限靠模型，可交付性靠脚手架
 - **评估器本身也要被评估**——这是踩过最深的坑
 
+## 延伸阅读：对应的 wiki 知识页
+
+这篇文章讲的是「评估器自身怎么变可信」。再往下还有一层——**把评测接成 CI 门禁**：红线怎么一票否决、为什么"跑评分离"不能重跑、怎么防 Agent「背题应试」。这一层已整理成知识点页，可随时回查：
+
+| 知识点 | 一句话 |
+|---|---|
+| [Agent 回归工程](https://zacharyxue.github.io/wiki/llm-eng/agent-regression-engineering/) | 四道锁：环境冻结 / 跑评分离 / 红线否决 / 防背题；含 holdout 与失败分型 |
+| [Agent 评测体系](https://zacharyxue.github.io/wiki/llm-eng/agent-eval-framework/) | 五层评什么 / 四步评完怎么办 / 三阶段怎么上线 |
+| [Rubric 化评估器](https://zacharyxue.github.io/wiki/llm-eng/rubric-based-judge/) | 本文的知识点版：三陷阱 + 逐条判定 + 统计纪律 |
+| [LLM-as-a-Judge 三层打分](https://zacharyxue.github.io/wiki/llm-eng/llm-judge-self-iteration/) | 生成器 → 打分器 → 聚合器 + 复盘闭环 |
+| [确定性 × Agent 混合](https://zacharyxue.github.io/wiki/llm-eng/deterministic-agent-hybrid/) | "能写成程序判的，绝不交给 LLM"——Code 是定海神针的同源依据 |
+| [噪声中的信号判断](https://zacharyxue.github.io/wiki/llm-eng/noise-robust-convergence/) | 一致性 ≠ 正确性；高精度优于高覆盖 |
+
 ## 附录：完整来源清单
 
 **本文与原文的边界**：第一~六章的主体内容（三个系统性陷阱、Rubric 三层筛选机制、五层/四步/三阶段、四层漏斗与收敛判断）来自对下述主引用原文的消化与重新组织，文中标注「**原文数据**」「**原文实现**」「**原文做法**」处均直取原文；第二章「代理指标」的表述方式、第七章 harness 范式、各章小结与「一句话记忆版」为本文作者的理解与延伸。**如有理解偏差，以原文为准。**

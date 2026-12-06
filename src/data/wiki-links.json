@@ -1072,6 +1072,14 @@
         "href": "/wiki/cloud-native/alerting-on-degradation"
       },
       {
+        "key": "cloud-native/change-safety-and-rollback",
+        "title": "变更安全：可逆性、回滚三形态与影响半径",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "change-safety-and-rollback",
+        "href": "/wiki/cloud-native/change-safety-and-rollback"
+      },
+      {
         "key": "cloud-native/container-runtime-chain",
         "title": "容器运行时链路：从 Pod 到隔离的进程",
         "domain": "cloud-native",
@@ -1382,6 +1390,32 @@
         "href": "/wiki/cloud-native/container-build-evolution"
       }
     ],
+    "cloud-native/k8s-label-vs-annotation": [
+      {
+        "key": "cloud-native/change-safety-and-rollback",
+        "title": "变更安全：可逆性、回滚三形态与影响半径",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "change-safety-and-rollback",
+        "href": "/wiki/cloud-native/change-safety-and-rollback"
+      },
+      {
+        "key": "cloud-native/fleeting-plugin-architecture",
+        "title": "Fleeting 插件架构（GitLab Runner 云厂商适配）",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "fleeting-plugin-architecture",
+        "href": "/wiki/cloud-native/fleeting-plugin-architecture"
+      },
+      {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
+      }
+    ],
     "cloud-native/network-config-four-pieces": [
       {
         "key": "cloud-native/cidr-addressing",
@@ -1628,24 +1662,6 @@
         "href": "/wiki/cloud-native/volcano-scheduling"
       }
     ],
-    "cloud-native/k8s-label-vs-annotation": [
-      {
-        "key": "cloud-native/fleeting-plugin-architecture",
-        "title": "Fleeting 插件架构（GitLab Runner 云厂商适配）",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "fleeting-plugin-architecture",
-        "href": "/wiki/cloud-native/fleeting-plugin-architecture"
-      },
-      {
-        "key": "cloud-native/k8s-service-forwarding",
-        "title": "k8s Service 转发机制",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "k8s-service-forwarding",
-        "href": "/wiki/cloud-native/k8s-service-forwarding"
-      }
-    ],
     "cloud-native/fastapi-architecture": [
       {
         "key": "cloud-native/k8s-label-vs-annotation",
@@ -1776,6 +1792,14 @@
         "href": "/wiki/llm-eng/agent-eval-framework"
       },
       {
+        "key": "llm-eng/agent-regression-engineering",
+        "title": "Agent 回归工程：把评测做成 CI 门禁",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "agent-regression-engineering",
+        "href": "/wiki/llm-eng/agent-regression-engineering"
+      },
+      {
         "key": "llm-eng/deterministic-agent-hybrid",
         "title": "确定性工程 × Agent 混合架构：LLM 只做判断题",
         "domain": "llm-eng",
@@ -1800,6 +1824,16 @@
         "href": "/wiki/llm-eng/noise-robust-convergence"
       }
     ],
+    "llm-eng/agent-regression-engineering": [
+      {
+        "key": "llm-eng/agent-eval-framework",
+        "title": "Agent 评测体系：五层 / 四步 / 三阶段",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "agent-eval-framework",
+        "href": "/wiki/llm-eng/agent-eval-framework"
+      }
+    ],
     "llm-eng/llm-judge-self-iteration": [
       {
         "key": "llm-eng/agent-eval-framework",
@@ -1808,6 +1842,14 @@
         "domainLabel": "LLM 工程",
         "slug": "agent-eval-framework",
         "href": "/wiki/llm-eng/agent-eval-framework"
+      },
+      {
+        "key": "llm-eng/agent-regression-engineering",
+        "title": "Agent 回归工程：把评测做成 CI 门禁",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "agent-regression-engineering",
+        "href": "/wiki/llm-eng/agent-regression-engineering"
       },
       {
         "key": "llm-eng/rubric-based-judge",
@@ -1868,59 +1910,15 @@
         "href": "/wiki/soft-skills/critical-conversations"
       }
     ],
-    "llm-eng/deterministic-agent-hybrid": [
-      {
-        "key": "llm-eng/context-compression-strategies",
-        "title": "上下文压缩策略：续跑 vs 防僵尸——任务形态与成本模型双根因",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "context-compression-strategies",
-        "href": "/wiki/llm-eng/context-compression-strategies"
-      },
-      {
-        "key": "llm-eng/llm-judge-self-iteration",
-        "title": "LLM-as-a-Judge：三层打分架构与自我迭代",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "llm-judge-self-iteration",
-        "href": "/wiki/llm-eng/llm-judge-self-iteration"
-      },
-      {
-        "key": "llm-eng/multi-agent-team-protocols",
-        "title": "多 Agent 协作协议：角色矩阵、文件所有权与独立评审门禁",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "multi-agent-team-protocols",
-        "href": "/wiki/llm-eng/multi-agent-team-protocols"
-      },
-      {
-        "key": "llm-eng/rubric-based-judge",
-        "title": "Rubric 化评估器：把主观打分变成逐条判定",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "rubric-based-judge",
-        "href": "/wiki/llm-eng/rubric-based-judge"
-      }
-    ],
-    "llm-eng/context-compression-strategies": [
-      {
-        "key": "llm-eng/deterministic-agent-hybrid",
-        "title": "确定性工程 × Agent 混合架构：LLM 只做判断题",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "deterministic-agent-hybrid",
-        "href": "/wiki/llm-eng/deterministic-agent-hybrid"
-      },
-      {
-        "key": "llm-eng/loop-engineering",
-        "title": "Loop Engineering：用负反馈闭环收敛概率错误",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "loop-engineering",
-        "href": "/wiki/llm-eng/loop-engineering"
-      }
-    ],
     "llm-eng/agent-eval-framework": [
+      {
+        "key": "llm-eng/agent-regression-engineering",
+        "title": "Agent 回归工程：把评测做成 CI 门禁",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "agent-regression-engineering",
+        "href": "/wiki/llm-eng/agent-regression-engineering"
+      },
       {
         "key": "llm-eng/deterministic-agent-hybrid",
         "title": "确定性工程 × Agent 混合架构：LLM 只做判断题",
@@ -1954,6 +1952,92 @@
         "href": "/wiki/llm-eng/rubric-based-judge"
       }
     ],
+    "llm-eng/deterministic-agent-hybrid": [
+      {
+        "key": "llm-eng/agent-regression-engineering",
+        "title": "Agent 回归工程：把评测做成 CI 门禁",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "agent-regression-engineering",
+        "href": "/wiki/llm-eng/agent-regression-engineering"
+      },
+      {
+        "key": "llm-eng/context-compression-strategies",
+        "title": "上下文压缩策略：续跑 vs 防僵尸——任务形态与成本模型双根因",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "context-compression-strategies",
+        "href": "/wiki/llm-eng/context-compression-strategies"
+      },
+      {
+        "key": "llm-eng/llm-judge-self-iteration",
+        "title": "LLM-as-a-Judge：三层打分架构与自我迭代",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "llm-judge-self-iteration",
+        "href": "/wiki/llm-eng/llm-judge-self-iteration"
+      },
+      {
+        "key": "llm-eng/multi-agent-team-protocols",
+        "title": "多 Agent 协作协议：角色矩阵、文件所有权与独立评审门禁",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "multi-agent-team-protocols",
+        "href": "/wiki/llm-eng/multi-agent-team-protocols"
+      },
+      {
+        "key": "llm-eng/rubric-based-judge",
+        "title": "Rubric 化评估器：把主观打分变成逐条判定",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "rubric-based-judge",
+        "href": "/wiki/llm-eng/rubric-based-judge"
+      }
+    ],
+    "llm-eng/noise-robust-convergence": [
+      {
+        "key": "llm-eng/agent-regression-engineering",
+        "title": "Agent 回归工程：把评测做成 CI 门禁",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "agent-regression-engineering",
+        "href": "/wiki/llm-eng/agent-regression-engineering"
+      },
+      {
+        "key": "llm-eng/rubric-based-judge",
+        "title": "Rubric 化评估器：把主观打分变成逐条判定",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "rubric-based-judge",
+        "href": "/wiki/llm-eng/rubric-based-judge"
+      },
+      {
+        "key": "soft-skills/decision-investigation-checklist",
+        "title": "重大决定调查清单（先调查后结论）",
+        "domain": "soft-skills",
+        "domainLabel": "读书软技能",
+        "slug": "decision-investigation-checklist",
+        "href": "/wiki/soft-skills/decision-investigation-checklist"
+      }
+    ],
+    "llm-eng/context-compression-strategies": [
+      {
+        "key": "llm-eng/deterministic-agent-hybrid",
+        "title": "确定性工程 × Agent 混合架构：LLM 只做判断题",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "deterministic-agent-hybrid",
+        "href": "/wiki/llm-eng/deterministic-agent-hybrid"
+      },
+      {
+        "key": "llm-eng/loop-engineering",
+        "title": "Loop Engineering：用负反馈闭环收敛概率错误",
+        "domain": "llm-eng",
+        "domainLabel": "LLM 工程",
+        "slug": "loop-engineering",
+        "href": "/wiki/llm-eng/loop-engineering"
+      }
+    ],
     "llm-eng/multi-agent-team-protocols": [
       {
         "key": "llm-eng/loop-engineering",
@@ -1970,24 +2054,6 @@
         "domainLabel": "读书软技能",
         "slug": "critical-conversations",
         "href": "/wiki/soft-skills/critical-conversations"
-      }
-    ],
-    "llm-eng/noise-robust-convergence": [
-      {
-        "key": "llm-eng/rubric-based-judge",
-        "title": "Rubric 化评估器：把主观打分变成逐条判定",
-        "domain": "llm-eng",
-        "domainLabel": "LLM 工程",
-        "slug": "rubric-based-judge",
-        "href": "/wiki/llm-eng/rubric-based-judge"
-      },
-      {
-        "key": "soft-skills/decision-investigation-checklist",
-        "title": "重大决定调查清单（先调查后结论）",
-        "domain": "soft-skills",
-        "domainLabel": "读书软技能",
-        "slug": "decision-investigation-checklist",
-        "href": "/wiki/soft-skills/decision-investigation-checklist"
       }
     ],
     "algorithms/monotonic-queue-sliding-maximum": [

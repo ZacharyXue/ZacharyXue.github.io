@@ -3,7 +3,7 @@ title: "Agent 评测体系：五层 / 四步 / 三阶段"
 domain: "llm-eng"
 domainLabel: "LLM 工程"
 created: "2026-10-02"
-updated: "2026-10-02"
+updated: "2026-12-06"
 type: "concept"
 tags:
   - "评测"
@@ -11,6 +11,7 @@ tags:
 sources:
   - "https://mp.weixin.qq.com/s/gOCMe2lrO8PFGfZoKhUmfA"
   - "https://zacharyxue.github.io/blog/llm-as-judge-rubric/"
+  - "https://53ai.com/news/tishicikuangjia/2026110312485.html"
 confidence: "high"
 summary: "评测体系要回答三个不同问题——「评什么」（五层评测对象）「评完怎么办」（四步质量归因）「怎么上线」（三阶段治理）；判据方法分规则/模型/实验三层且互相校准（实验层校准模型层，模型层放大规则层），最容易被忽略的是级联风险：下层不干净，上层白评。"
 ---
@@ -58,6 +59,19 @@ summary: "评测体系要回答三个不同问题——「评什么」（五层�
 | 灰度 | 小流量验证真实业务效果 |
 | 监控 | 持续观测，异常可回滚 |
 
+## 工程落地：从体系到门禁
+
+上面的三段回答「评什么 / 评完怎么办 / 怎么上线」，但把它们跑成 CI 一样的回归系统还需要四道锁。详见 [Agent 回归工程](/wiki/llm-eng/agent-regression-engineering)：
+
+| 锁 | 一句话 |
+|---|---|
+| 环境冻结（三对齐） | 题库 / 裁判 / 环境全部快照，对比时只动 Agent 代码一个变量 |
+| 跑评分离 | 跑一次、评多次；评分必须是产物的纯函数（重跑 = 重新掷骰子） |
+| 红线一票否决 | 集合判断而非高权重——加权平均会把致命错误稀释掉 |
+| 防背题 | 只改通用逻辑 + 变体题 + holdout 留出集 |
+
+⚠️ 补一条本页未覆盖的：**评测用例必须声明「期望执行路径」（该调哪些工具、什么顺序），不只是「期望输出」**——这是 Agent 评测与传统测试的分水岭。
+
 ## 评测数据集设计
 
 三批：**基础能力验证 / 边界与风险探测 / 评估器能力验证**——第三批最容易漏，即"评估器本身也要被评估"。
@@ -69,5 +83,6 @@ summary: "评测体系要回答三个不同问题——「评什么」（五层�
 ## 相关
 
 - [Rubric 化评估器](/wiki/llm-eng/rubric-based-judge)（评估器自身的可信化）
+- [Agent 回归工程](/wiki/llm-eng/agent-regression-engineering)（把评测做成 CI 门禁：四道锁 / 门禁判定 / holdout）
 - [LLM-as-a-Judge 三层打分](/wiki/llm-eng/llm-judge-self-iteration)（打分器内部的错因定位与自我迭代）
 - [Loop Engineering](/wiki/llm-eng/loop-engineering)（四步归因 = 负反馈闭环在评测上的实例）

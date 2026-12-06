@@ -161,6 +161,20 @@
   {
     "domain": "cloud-native",
     "domainLabel": "云原生",
+    "slug": "change-safety-and-rollback",
+    "title": "变更安全：可逆性、回滚三形态与影响半径",
+    "summary": "变更的风险不取决于它有多难，取决于「不可逆程度 × 影响半径」。 所以变更前的第一问不是「怎么做」，而是「怎么撤」；第二问不是「对不对」，而是「坏了砸到几个人」。",
+    "tags": [
+      "运维",
+      "变更管理",
+      "工程实践",
+      "事故复盘"
+    ],
+    "updated": "2026-11-30"
+  },
+  {
+    "domain": "cloud-native",
+    "domainLabel": "云原生",
     "slug": "cidr-addressing",
     "title": "CIDR 编址",
     "summary": "一句话本质：IP/前缀长度，斜杠后的数字 = 网络号占几位；前缀是\"网络有多大\"的刻度，剩下的位数才是主机号。",
@@ -473,7 +487,20 @@
       "评测",
       "agent"
     ],
-    "updated": "2026-10-02"
+    "updated": "2026-12-06"
+  },
+  {
+    "domain": "llm-eng",
+    "domainLabel": "LLM 工程",
+    "slug": "agent-regression-engineering",
+    "title": "Agent 回归工程：把评测做成 CI 门禁",
+    "summary": "把 Agent 的每次改动当一次代码提交来管：评测集是行为契约，沙箱跑出 Trace，Code 判硬规则、LLM 判语义，红线一票否决，失分沿 Trace 归因到具体模块——目标不是\"打个分\"，而是让「这次改好了还是改坏了」成为一件可判定的事。",
+    "tags": [
+      "agent",
+      "评测",
+      "方法论"
+    ],
+    "updated": "2026-12-06"
   },
   {
     "domain": "llm-eng",
