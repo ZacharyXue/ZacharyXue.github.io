@@ -1,7 +1,7 @@
 ---
 title: LLM-as-a-Judge 实战：自我迭代的打分器怎么做
 date: 2026-07-22
-tags: [LLM, 评测, AI工程, 代码评审, Prompt Engineering]
+tags: [LLM, 评测, Agent, AI工程, 代码评审, Prompt Engineering]
 description: 从一篇微信技术文章出发，拆解 LLM-as-a-Judge 中的核心问题：如何让打分器不仅打分，还能自我复盘、自己提改法。并探讨这套方法论在代码评审中的应用。
 ---
 
@@ -169,3 +169,27 @@ flowchart LR
 | 人的角色 | 从判卷变成校准尺子 |
 
 这篇文章的底层哲学其实很简单：**让 LLM 把 bad case 变成具体的改法，而不是让它自己宣布「我变好了」**。人没有被拿掉，只是从重复判断变成了做更重要的决策——哪些标准不能变，哪些边界不能越。
+
+---
+
+## 延伸阅读
+
+**同一条线（Agent · 评测 · 上下文工程）** — 按写作顺序
+
+1. [LLM-as-a-Judge 实战：自我迭代的打分器怎么做](/blog/llm-as-judge-self-iteration/) — 三层打分（全局 Rubric→逐题 Criterion→聚合）+ 复盘闭环自我迭代 **← 当前这篇**
+2. [AWS Codex Agent Team 深度拆解：多 Agent 如何真正像工程团队一样协作](/blog/codex-agent-team/) — 五个 Agent 的角色矩阵、Spec 驱动、文件所有权互斥、独立评审门禁
+3. [Loop Engineering 深度拆解：从控制论到证据链](/blog/loop-engineering/) — 负反馈闭环收敛概率错误；TDD / 证据链 / 预算三法
+4. [OpenCodeReview 源码拆解：LLM 只负责一半](/blog/opencodereview-llm-half/) — 确定性工程 × Agent 混合：约束交给程序，LLM 只做判断题
+5. [上下文压缩策略：OpenCodeReview vs Hermes](/blog/opencodereview-hermes-context-compression/) — 从「续跑」到「防僵尸」：任务形态与成本模型双根因
+6. [AI-Native SDLC：当代码不再是瓶颈，流程重构才是主战场](/blog/ai-native-sdlc/) — 六阶段循环、工件即审计、spec-driven 的通用范式
+7. [多 Agent 协作形式盘点：从主从编排到自我演化团队](/blog/agent-team-collaboration-patterns/) — 主从 / 流水线 / 分层 / 平级 / 群聊 / 动态装配六种形态与取舍
+8. [LLM-as-Judge 与 Rubric：如何让 AI 评估器变得可信](/blog/llm-as-judge-rubric/) — 三个系统性陷阱 + Rubric 三层筛选 + 五层/四步/三阶段骨架
+
+**对应的 wiki 知识页**（比文章更浓缩，可随时回查）
+
+| 知识点 | 一句话 |
+|---|---|
+| [LLM-as-a-Judge 三层打分](/wiki/llm-eng/llm-judge-self-iteration/) | 生成器 → 打分器 → 聚合器 + 复盘闭环 |
+| [Rubric 化评估器](/wiki/llm-eng/rubric-based-judge/) | Judge 是代理指标；三陷阱 + 逐条判定 + 统计纪律 |
+| [Agent 评测体系](/wiki/llm-eng/agent-eval-framework/) | 五层评什么 / 四步评完怎么办 / 三阶段怎么上线 |
+| [Agent 回归工程](/wiki/llm-eng/agent-regression-engineering/) | 四道锁：环境冻结 / 跑评分离 / 红线否决 / 防背题；含 holdout 与失败分型 |

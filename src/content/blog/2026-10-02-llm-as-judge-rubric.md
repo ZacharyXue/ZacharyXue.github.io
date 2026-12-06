@@ -329,20 +329,6 @@ Rubric：能说出"这条准则位置一致性 96%、那条只有 50%" → 把�
 - **方法三层互相校准**：实验层校准模型层，模型层放大规则层
 - **harness 决定可交付性**：LLM 的能力上限靠模型，可交付性靠脚手架
 - **评估器本身也要被评估**——这是踩过最深的坑
-
-## 延伸阅读：对应的 wiki 知识页
-
-这篇文章讲的是「评估器自身怎么变可信」。再往下还有一层——**把评测接成 CI 门禁**：红线怎么一票否决、为什么"跑评分离"不能重跑、怎么防 Agent「背题应试」。这一层已整理成知识点页，可随时回查：
-
-| 知识点 | 一句话 |
-|---|---|
-| [Agent 回归工程](https://zacharyxue.github.io/wiki/llm-eng/agent-regression-engineering/) | 四道锁：环境冻结 / 跑评分离 / 红线否决 / 防背题；含 holdout 与失败分型 |
-| [Agent 评测体系](https://zacharyxue.github.io/wiki/llm-eng/agent-eval-framework/) | 五层评什么 / 四步评完怎么办 / 三阶段怎么上线 |
-| [Rubric 化评估器](https://zacharyxue.github.io/wiki/llm-eng/rubric-based-judge/) | 本文的知识点版：三陷阱 + 逐条判定 + 统计纪律 |
-| [LLM-as-a-Judge 三层打分](https://zacharyxue.github.io/wiki/llm-eng/llm-judge-self-iteration/) | 生成器 → 打分器 → 聚合器 + 复盘闭环 |
-| [确定性 × Agent 混合](https://zacharyxue.github.io/wiki/llm-eng/deterministic-agent-hybrid/) | "能写成程序判的，绝不交给 LLM"——Code 是定海神针的同源依据 |
-| [噪声中的信号判断](https://zacharyxue.github.io/wiki/llm-eng/noise-robust-convergence/) | 一致性 ≠ 正确性；高精度优于高覆盖 |
-
 ## 附录：完整来源清单
 
 **本文与原文的边界**：第一~六章的主体内容（三个系统性陷阱、Rubric 三层筛选机制、五层/四步/三阶段、四层漏斗与收敛判断）来自对下述主引用原文的消化与重新组织，文中标注「**原文数据**」「**原文实现**」「**原文做法**」处均直取原文；第二章「代理指标」的表述方式、第七章 harness 范式、各章小结与「一句话记忆版」为本文作者的理解与延伸。**如有理解偏差，以原文为准。**
@@ -352,3 +338,29 @@ Rubric：能说出"这条准则位置一致性 96%、那条只有 50%" → 把�
   - [Anthropic《Demystifying evals for AI agents》的多篇解读](https://zhuanlan.zhihu.com/p/2013285813824300130)——pass@k / pass^k 衡量非确定性、三类评分器（代码/模型/人工）
   - [字节跳动 Data Agent 的三层评测框架](https://cloud.tencent.com/developer/article/2604289)——技术选型 / 研发迭代 / 端到端；机评在事实性错误上召回率 88%、准确性 86%
   - [Microsoft Learn：四阶段迭代评测框架](https://learn.microsoft.com/en-us/agents/agent-evaluation/evaluation-iterative-framework)——核心/变体/架构/边界四类评测用例
+
+---
+
+## 延伸阅读
+
+**同一条线（Agent · 评测 · 上下文工程）** — 按写作顺序
+
+1. [LLM-as-a-Judge 实战：自我迭代的打分器怎么做](/blog/llm-as-judge-self-iteration/) — 三层打分（全局 Rubric→逐题 Criterion→聚合）+ 复盘闭环自我迭代
+2. [AWS Codex Agent Team 深度拆解：多 Agent 如何真正像工程团队一样协作](/blog/codex-agent-team/) — 五个 Agent 的角色矩阵、Spec 驱动、文件所有权互斥、独立评审门禁
+3. [Loop Engineering 深度拆解：从控制论到证据链](/blog/loop-engineering/) — 负反馈闭环收敛概率错误；TDD / 证据链 / 预算三法
+4. [OpenCodeReview 源码拆解：LLM 只负责一半](/blog/opencodereview-llm-half/) — 确定性工程 × Agent 混合：约束交给程序，LLM 只做判断题
+5. [上下文压缩策略：OpenCodeReview vs Hermes](/blog/opencodereview-hermes-context-compression/) — 从「续跑」到「防僵尸」：任务形态与成本模型双根因
+6. [AI-Native SDLC：当代码不再是瓶颈，流程重构才是主战场](/blog/ai-native-sdlc/) — 六阶段循环、工件即审计、spec-driven 的通用范式
+7. [多 Agent 协作形式盘点：从主从编排到自我演化团队](/blog/agent-team-collaboration-patterns/) — 主从 / 流水线 / 分层 / 平级 / 群聊 / 动态装配六种形态与取舍
+8. [LLM-as-Judge 与 Rubric：如何让 AI 评估器变得可信](/blog/llm-as-judge-rubric/) — 三个系统性陷阱 + Rubric 三层筛选 + 五层/四步/三阶段骨架 **← 当前这篇**
+
+**对应的 wiki 知识页**（比文章更浓缩，可随时回查）
+
+| 知识点 | 一句话 |
+|---|---|
+| [Rubric 化评估器](/wiki/llm-eng/rubric-based-judge/) | Judge 是代理指标；三陷阱 + 逐条判定 + 统计纪律 |
+| [Agent 评测体系](/wiki/llm-eng/agent-eval-framework/) | 五层评什么 / 四步评完怎么办 / 三阶段怎么上线 |
+| [Agent 回归工程](/wiki/llm-eng/agent-regression-engineering/) | 四道锁：环境冻结 / 跑评分离 / 红线否决 / 防背题；含 holdout 与失败分型 |
+| [LLM-as-a-Judge 三层打分](/wiki/llm-eng/llm-judge-self-iteration/) | 生成器 → 打分器 → 聚合器 + 复盘闭环 |
+| [确定性 × Agent 混合](/wiki/llm-eng/deterministic-agent-hybrid/) | 能写成程序判的不交给 LLM；刻意换 Recall 得 Precision，省约 9 倍 token |
+| [噪声中的信号判断](/wiki/llm-eng/noise-robust-convergence/) | 四层漏斗 + 贝叶斯收缩；一致性 ≠ 正确性，高精度优于高覆盖 |

@@ -320,3 +320,27 @@ graph LR
 **OCR 和 Hermes 用完全不同的一组答案，解决了同一个问题。** 分叉的全部秘密就藏在两条根因里：**任务形态**决定摘要语义和触发时机，**prompt cache 成本模型**决定谁来摘要和敢不敢异步。看穿这两条，任何 agent 框架的上下文管理策略都能一眼读出它的「出身」。
 
 > 本文为源码阅读笔记，观点基于本地源码逐行核对，可能与线上版本有细微出入。
+
+---
+
+## 延伸阅读
+
+**同一条线（Agent · 评测 · 上下文工程）** — 按写作顺序
+
+1. [LLM-as-a-Judge 实战：自我迭代的打分器怎么做](/blog/llm-as-judge-self-iteration/) — 三层打分（全局 Rubric→逐题 Criterion→聚合）+ 复盘闭环自我迭代
+2. [AWS Codex Agent Team 深度拆解：多 Agent 如何真正像工程团队一样协作](/blog/codex-agent-team/) — 五个 Agent 的角色矩阵、Spec 驱动、文件所有权互斥、独立评审门禁
+3. [Loop Engineering 深度拆解：从控制论到证据链](/blog/loop-engineering/) — 负反馈闭环收敛概率错误；TDD / 证据链 / 预算三法
+4. [OpenCodeReview 源码拆解：LLM 只负责一半](/blog/opencodereview-llm-half/) — 确定性工程 × Agent 混合：约束交给程序，LLM 只做判断题
+5. [上下文压缩策略：OpenCodeReview vs Hermes](/blog/opencodereview-hermes-context-compression/) — 从「续跑」到「防僵尸」：任务形态与成本模型双根因 **← 当前这篇**
+6. [AI-Native SDLC：当代码不再是瓶颈，流程重构才是主战场](/blog/ai-native-sdlc/) — 六阶段循环、工件即审计、spec-driven 的通用范式
+7. [多 Agent 协作形式盘点：从主从编排到自我演化团队](/blog/agent-team-collaboration-patterns/) — 主从 / 流水线 / 分层 / 平级 / 群聊 / 动态装配六种形态与取舍
+8. [LLM-as-Judge 与 Rubric：如何让 AI 评估器变得可信](/blog/llm-as-judge-rubric/) — 三个系统性陷阱 + Rubric 三层筛选 + 五层/四步/三阶段骨架
+
+**对应的 wiki 知识页**（比文章更浓缩，可随时回查）
+
+| 知识点 | 一句话 |
+|---|---|
+| [上下文压缩策略](/wiki/llm-eng/context-compression-strategies/) | 任务形态定摘要语义、cache 成本定谁压缩 |
+| [确定性 × Agent 混合](/wiki/llm-eng/deterministic-agent-hybrid/) | 能写成程序判的不交给 LLM；刻意换 Recall 得 Precision，省约 9 倍 token |
+| [Agent 回归工程](/wiki/llm-eng/agent-regression-engineering/) | 四道锁：环境冻结 / 跑评分离 / 红线否决 / 防背题；含 holdout 与失败分型 |
+| [Loop Engineering](/wiki/llm-eng/loop-engineering/) | 负反馈闭环收敛概率错误；TDD / 证据链 / 预算 |

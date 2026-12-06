@@ -370,3 +370,27 @@ mindmap
 1. **你不是在 Prompt Agent，你是在设计一个 Loop 去 Prompt Agent。**
 2. **TDD 的价值不是多写测试，而是把需求翻译成反馈信号。**
 3. **Checker 说「不」靠的不是感觉，是逐条规则 → 代码 → 测试三元组的证据链。**
+
+---
+
+## 延伸阅读
+
+**同一条线（Agent · 评测 · 上下文工程）** — 按写作顺序
+
+1. [LLM-as-a-Judge 实战：自我迭代的打分器怎么做](/blog/llm-as-judge-self-iteration/) — 三层打分（全局 Rubric→逐题 Criterion→聚合）+ 复盘闭环自我迭代
+2. [AWS Codex Agent Team 深度拆解：多 Agent 如何真正像工程团队一样协作](/blog/codex-agent-team/) — 五个 Agent 的角色矩阵、Spec 驱动、文件所有权互斥、独立评审门禁
+3. [Loop Engineering 深度拆解：从控制论到证据链](/blog/loop-engineering/) — 负反馈闭环收敛概率错误；TDD / 证据链 / 预算三法 **← 当前这篇**
+4. [OpenCodeReview 源码拆解：LLM 只负责一半](/blog/opencodereview-llm-half/) — 确定性工程 × Agent 混合：约束交给程序，LLM 只做判断题
+5. [上下文压缩策略：OpenCodeReview vs Hermes](/blog/opencodereview-hermes-context-compression/) — 从「续跑」到「防僵尸」：任务形态与成本模型双根因
+6. [AI-Native SDLC：当代码不再是瓶颈，流程重构才是主战场](/blog/ai-native-sdlc/) — 六阶段循环、工件即审计、spec-driven 的通用范式
+7. [多 Agent 协作形式盘点：从主从编排到自我演化团队](/blog/agent-team-collaboration-patterns/) — 主从 / 流水线 / 分层 / 平级 / 群聊 / 动态装配六种形态与取舍
+8. [LLM-as-Judge 与 Rubric：如何让 AI 评估器变得可信](/blog/llm-as-judge-rubric/) — 三个系统性陷阱 + Rubric 三层筛选 + 五层/四步/三阶段骨架
+
+**对应的 wiki 知识页**（比文章更浓缩，可随时回查）
+
+| 知识点 | 一句话 |
+|---|---|
+| [Loop Engineering](/wiki/llm-eng/loop-engineering/) | 负反馈闭环收敛概率错误；TDD / 证据链 / 预算 |
+| [Agent 评测体系](/wiki/llm-eng/agent-eval-framework/) | 五层评什么 / 四步评完怎么办 / 三阶段怎么上线 |
+| [多 Agent 协作协议](/wiki/llm-eng/multi-agent-team-protocols/) | 文件所有权互斥 + 独立评审三条铁律 + 护栏三层定位 |
+| [确定性 × Agent 混合](/wiki/llm-eng/deterministic-agent-hybrid/) | 能写成程序判的不交给 LLM；刻意换 Recall 得 Precision，省约 9 倍 token |
