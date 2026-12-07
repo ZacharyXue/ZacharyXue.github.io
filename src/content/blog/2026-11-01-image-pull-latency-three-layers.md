@@ -1,7 +1,7 @@
 ---
 title: 镜像拉取慢的三层定位：Nydus、P2P 与脏页回写
 date: 2026-11-01
-tags: [K8s, 容器, 性能优化, DevOps]
+tags: [Kubernetes, 容器, 性能优化, DevOps]
 description: 自从节点上了动态扩缩容，镜像缓存就留不住了。把「镜像拉取慢」拆成网络分发、镜像格式、磁盘 IO 三层，逐层看机制：P2P 怎么把节点缓存变成集群缓存、Nydus 的 bootstrap 税从哪来、脏页回写为什么最终变成 OOM。附一套能落地的收益判定方法，以及三个被实测推翻的判断。
 draft: false
 ---

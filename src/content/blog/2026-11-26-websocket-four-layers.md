@@ -1,7 +1,7 @@
 ---
 title: 一条 WebSocket 穿过四层基础设施，会死在哪里
 date: 2026-11-26
-tags: [K8s, 网络, WebSocket, DevOps, 架构]
+tags: [Kubernetes, 网络, WebSocket, DevOps, 架构]
 description: 给 CI 平台做一个在线调试终端，结果撞上两件完全不同的事：连接找不到该去的人，以及连上之后 4 分钟必断。把这条长连接拆成 k8s Service、Ingress、nginx worker、WebSocket 协议四层，逐层看它死在哪、为什么死，以及为什么最后只能自建一个路由服务。
 draft: false
 ---

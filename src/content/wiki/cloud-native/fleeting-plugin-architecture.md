@@ -3,10 +3,10 @@ title: "Fleeting 插件架构（GitLab Runner 云厂商适配）"
 domain: "cloud-native"
 domainLabel: "云原生"
 created: "2026-10-10"
-updated: "2026-10-10"
+updated: "2026-12-06"
 type: "concept"
 tags:
-  - "k8s"
+  - "Kubernetes"
   - "架构"
   - "CI/CD"
 sources:

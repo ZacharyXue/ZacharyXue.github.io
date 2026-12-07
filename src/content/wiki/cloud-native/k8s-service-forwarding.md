@@ -3,10 +3,10 @@ title: "k8s Service 转发机制"
 domain: "cloud-native"
 domainLabel: "云原生"
 created: "2026-11-14"
-updated: "2026-11-14"
+updated: "2026-12-06"
 type: "concept"
 tags:
-  - "k8s"
+  - "Kubernetes"
   - "网络"
   - "架构"
 sources:

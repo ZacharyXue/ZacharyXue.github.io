@@ -1,7 +1,7 @@
 ---
 title: ingress-nginx 为什么会在 240 秒后杀掉你的 WebSocket
 date: 2026-11-26
-tags: [K8s, nginx, WebSocket, 排障]
+tags: [Kubernetes, nginx, WebSocket, 排障]
 description: 长连接连上后约 4 分钟必断，加心跳也没用。这不是空闲超时，而是 nginx 的配置模型决定的——换配置只能换进程，旧 worker 退休时 worker_shutdown_timeout（默认 240 秒）到点强制关闭它身上的所有连接。讲透为什么必须换 worker、reload 全过程、reload 触发条件，附 10 分钟自查清单和三条不推荐的救法。
 draft: false
 ---

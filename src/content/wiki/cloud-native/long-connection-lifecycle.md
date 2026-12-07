@@ -3,11 +3,11 @@ title: "长连接在中间层的生命周期"
 domain: "cloud-native"
 domainLabel: "云原生"
 created: "2026-11-14"
-updated: "2026-11-14"
+updated: "2026-12-06"
 type: "concept"
 tags:
   - "网络"
-  - "k8s"
+  - "Kubernetes"
   - "运维"
   - "架构"
 sources:

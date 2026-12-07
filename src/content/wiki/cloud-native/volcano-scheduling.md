@@ -3,10 +3,10 @@ title: "Volcano 调度器：gang 调度与多调度器机制"
 domain: "cloud-native"
 domainLabel: "云原生"
 created: "2026-09-07"
-updated: "2026-09-07"
+updated: "2026-12-06"
 type: "concept"
 tags:
-  - "k8s"
+  - "Kubernetes"
   - "调度"
 sources:
   - "https://zacharyxue.github.io/blog/volcano调度笔记/"

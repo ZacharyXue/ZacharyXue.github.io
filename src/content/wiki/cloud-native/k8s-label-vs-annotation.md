@@ -3,10 +3,10 @@ title: "K8s Label 与 Annotation 之分"
 domain: "cloud-native"
 domainLabel: "云原生"
 created: "2026-09-13"
-updated: "2026-09-13"
+updated: "2026-12-06"
 type: "concept"
 tags:
-  - "k8s"
+  - "Kubernetes"
   - "架构"
 sources:
   - "讨论：2026-09-13 豆包对话 + 群内纠偏闭环（/tmp/doubao_0913.txt）"

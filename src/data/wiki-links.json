@@ -1400,6 +1400,14 @@
         "href": "/wiki/cloud-native/change-safety-and-rollback"
       },
       {
+        "key": "cloud-native/configmap-hot-reload",
+        "title": "ConfigMap 热更新：三段路与三种挂法",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "configmap-hot-reload",
+        "href": "/wiki/cloud-native/configmap-hot-reload"
+      },
+      {
         "key": "cloud-native/fleeting-plugin-architecture",
         "title": "Fleeting 插件架构（GitLab Runner 云厂商适配）",
         "domain": "cloud-native",
@@ -1484,6 +1492,116 @@
         "href": "/wiki/cloud-native/user-kernel-network-path"
       }
     ],
+    "cloud-native/change-safety-and-rollback": [
+      {
+        "key": "cloud-native/configmap-hot-reload",
+        "title": "ConfigMap 热更新：三段路与三种挂法",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "configmap-hot-reload",
+        "href": "/wiki/cloud-native/configmap-hot-reload"
+      },
+      {
+        "key": "cloud-native/k8s-job-semantics",
+        "title": "K8s Job 的适用场景：任务粒度 = 资源申请单位",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-job-semantics",
+        "href": "/wiki/cloud-native/k8s-job-semantics"
+      }
+    ],
+    "cloud-native/container-runtime-chain": [
+      {
+        "key": "cloud-native/configmap-hot-reload",
+        "title": "ConfigMap 热更新：三段路与三种挂法",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "configmap-hot-reload",
+        "href": "/wiki/cloud-native/configmap-hot-reload"
+      },
+      {
+        "key": "cloud-native/fastapi-architecture",
+        "title": "FastAPI 架构：类型驱动、DI 管道与异步模型",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "fastapi-architecture",
+        "href": "/wiki/cloud-native/fastapi-architecture"
+      },
+      {
+        "key": "cloud-native/fleeting-plugin-architecture",
+        "title": "Fleeting 插件架构（GitLab Runner 云厂商适配）",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "fleeting-plugin-architecture",
+        "href": "/wiki/cloud-native/fleeting-plugin-architecture"
+      },
+      {
+        "key": "cloud-native/go-context-subprocess",
+        "title": "Go context 与子进程：cancel 到不了的地方",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "go-context-subprocess",
+        "href": "/wiki/cloud-native/go-context-subprocess"
+      },
+      {
+        "key": "cloud-native/k8s-job-semantics",
+        "title": "K8s Job 的适用场景：任务粒度 = 资源申请单位",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-job-semantics",
+        "href": "/wiki/cloud-native/k8s-job-semantics"
+      },
+      {
+        "key": "cloud-native/k8s-label-vs-annotation",
+        "title": "K8s Label 与 Annotation 之分",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-label-vs-annotation",
+        "href": "/wiki/cloud-native/k8s-label-vs-annotation"
+      },
+      {
+        "key": "cloud-native/linux-ops-heuristics",
+        "title": "Linux 运维判据与排障方法论",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "linux-ops-heuristics",
+        "href": "/wiki/cloud-native/linux-ops-heuristics"
+      },
+      {
+        "key": "cloud-native/volcano-scheduling",
+        "title": "Volcano 调度器：gang 调度与多调度器机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "volcano-scheduling",
+        "href": "/wiki/cloud-native/volcano-scheduling"
+      }
+    ],
+    "cloud-native/long-connection-lifecycle": [
+      {
+        "key": "cloud-native/configmap-hot-reload",
+        "title": "ConfigMap 热更新：三段路与三种挂法",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "configmap-hot-reload",
+        "href": "/wiki/cloud-native/configmap-hot-reload"
+      },
+      {
+        "key": "cloud-native/k8s-service-forwarding",
+        "title": "k8s Service 转发机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-service-forwarding",
+        "href": "/wiki/cloud-native/k8s-service-forwarding"
+      },
+      {
+        "key": "cloud-native/websocket-protocol",
+        "title": "WebSocket 协议机制",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "websocket-protocol",
+        "href": "/wiki/cloud-native/websocket-protocol"
+      }
+    ],
     "cloud-native/buildkit-cache-mechanics": [
       {
         "key": "cloud-native/container-build-evolution",
@@ -1526,6 +1644,14 @@
         "domainLabel": "云原生",
         "slug": "fleeting-plugin-architecture",
         "href": "/wiki/cloud-native/fleeting-plugin-architecture"
+      },
+      {
+        "key": "cloud-native/k8s-job-semantics",
+        "title": "K8s Job 的适用场景：任务粒度 = 资源申请单位",
+        "domain": "cloud-native",
+        "domainLabel": "云原生",
+        "slug": "k8s-job-semantics",
+        "href": "/wiki/cloud-native/k8s-job-semantics"
       },
       {
         "key": "cloud-native/k8s-label-vs-annotation",
@@ -1612,54 +1738,38 @@
         "href": "/wiki/cloud-native/layer2-switching"
       }
     ],
-    "cloud-native/container-runtime-chain": [
+    "cloud-native/alerting-on-degradation": [
       {
-        "key": "cloud-native/fastapi-architecture",
-        "title": "FastAPI 架构：类型驱动、DI 管道与异步模型",
+        "key": "cloud-native/k8s-job-semantics",
+        "title": "K8s Job 的适用场景：任务粒度 = 资源申请单位",
         "domain": "cloud-native",
         "domainLabel": "云原生",
-        "slug": "fastapi-architecture",
-        "href": "/wiki/cloud-native/fastapi-architecture"
+        "slug": "k8s-job-semantics",
+        "href": "/wiki/cloud-native/k8s-job-semantics"
       },
       {
-        "key": "cloud-native/fleeting-plugin-architecture",
-        "title": "Fleeting 插件架构（GitLab Runner 云厂商适配）",
+        "key": "cloud-native/long-connection-lifecycle",
+        "title": "长连接在中间层的生命周期",
         "domain": "cloud-native",
         "domainLabel": "云原生",
-        "slug": "fleeting-plugin-architecture",
-        "href": "/wiki/cloud-native/fleeting-plugin-architecture"
+        "slug": "long-connection-lifecycle",
+        "href": "/wiki/cloud-native/long-connection-lifecycle"
       },
       {
-        "key": "cloud-native/go-context-subprocess",
-        "title": "Go context 与子进程：cancel 到不了的地方",
+        "key": "cloud-native/observability-signal-selection",
+        "title": "可观测信号取舍与 Trace 成立条件",
         "domain": "cloud-native",
         "domainLabel": "云原生",
-        "slug": "go-context-subprocess",
-        "href": "/wiki/cloud-native/go-context-subprocess"
+        "slug": "observability-signal-selection",
+        "href": "/wiki/cloud-native/observability-signal-selection"
       },
       {
-        "key": "cloud-native/k8s-label-vs-annotation",
-        "title": "K8s Label 与 Annotation 之分",
+        "key": "cloud-native/proxy-as-pipeline",
+        "title": "代理是管道不是解析器",
         "domain": "cloud-native",
         "domainLabel": "云原生",
-        "slug": "k8s-label-vs-annotation",
-        "href": "/wiki/cloud-native/k8s-label-vs-annotation"
-      },
-      {
-        "key": "cloud-native/linux-ops-heuristics",
-        "title": "Linux 运维判据与排障方法论",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "linux-ops-heuristics",
-        "href": "/wiki/cloud-native/linux-ops-heuristics"
-      },
-      {
-        "key": "cloud-native/volcano-scheduling",
-        "title": "Volcano 调度器：gang 调度与多调度器机制",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "volcano-scheduling",
-        "href": "/wiki/cloud-native/volcano-scheduling"
+        "slug": "proxy-as-pipeline",
+        "href": "/wiki/cloud-native/proxy-as-pipeline"
       }
     ],
     "cloud-native/fastapi-architecture": [
@@ -1678,24 +1788,6 @@
         "domainLabel": "云原生",
         "slug": "proxy-as-pipeline",
         "href": "/wiki/cloud-native/proxy-as-pipeline"
-      }
-    ],
-    "cloud-native/long-connection-lifecycle": [
-      {
-        "key": "cloud-native/k8s-service-forwarding",
-        "title": "k8s Service 转发机制",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "k8s-service-forwarding",
-        "href": "/wiki/cloud-native/k8s-service-forwarding"
-      },
-      {
-        "key": "cloud-native/websocket-protocol",
-        "title": "WebSocket 协议机制",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "websocket-protocol",
-        "href": "/wiki/cloud-native/websocket-protocol"
       }
     ],
     "cloud-native/websocket-protocol": [
@@ -1734,32 +1826,6 @@
         "domainLabel": "云原生",
         "slug": "long-connection-lifecycle",
         "href": "/wiki/cloud-native/long-connection-lifecycle"
-      }
-    ],
-    "cloud-native/alerting-on-degradation": [
-      {
-        "key": "cloud-native/long-connection-lifecycle",
-        "title": "长连接在中间层的生命周期",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "long-connection-lifecycle",
-        "href": "/wiki/cloud-native/long-connection-lifecycle"
-      },
-      {
-        "key": "cloud-native/observability-signal-selection",
-        "title": "可观测信号取舍与 Trace 成立条件",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "observability-signal-selection",
-        "href": "/wiki/cloud-native/observability-signal-selection"
-      },
-      {
-        "key": "cloud-native/proxy-as-pipeline",
-        "title": "代理是管道不是解析器",
-        "domain": "cloud-native",
-        "domainLabel": "云原生",
-        "slug": "proxy-as-pipeline",
-        "href": "/wiki/cloud-native/proxy-as-pipeline"
       }
     ],
     "cloud-native/crc-and-integrity-check": [

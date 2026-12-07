@@ -186,6 +186,19 @@
   {
     "domain": "cloud-native",
     "domainLabel": "云原生",
+    "slug": "configmap-hot-reload",
+    "title": "ConfigMap 热更新：三段路与三种挂法",
+    "summary": "从「改了 ConfigMap」到「服务用上新值」要走三段路：① 文件换没换（kubelet 管）→ ② 进程读没读（应用管）→ ③ 实例重不重建（K8s 故意不管）。 三段里只有第一段是 K8s 的责任，而大多数人卡在「第一段看起来做了，第二段其实没做」，却跑去怀疑第三段。",
+    "tags": [
+      "Kubernetes",
+      "运维",
+      "架构"
+    ],
+    "updated": "2026-12-06"
+  },
+  {
+    "domain": "cloud-native",
+    "domainLabel": "云原生",
     "slug": "container-build-evolution",
     "title": "容器镜像构建的四代演进与主流形态",
     "summary": "镜像构建的演进主线只有一条：在「隔离性」和「缓存复用」之间找平衡——dind 买到隔离却丢了缓存，Dokanless 构建丢掉特权却仍无跨机缓存，BuildKit 的远程缓存导出才是真正的分水岭，因为它把缓存从「本机行为」变成了可外置、可分发的基础设施。",
@@ -279,11 +292,11 @@
     "title": "Fleeting 插件架构（GitLab Runner 云厂商适配）",
     "summary": "插件是「翻译官 + 眼睛」，不是「大脑」：它把云厂商的机器池翻译成 Runner 能指挥的标准接口， 每次汇报云上实况；决定要几台的是 taskscaler，记住状态的是 fleeting 库，插件自己无状态。",
     "tags": [
-      "k8s",
+      "Kubernetes",
       "架构",
       "CI/CD"
     ],
-    "updated": "2026-10-10"
+    "updated": "2026-12-06"
   },
   {
     "domain": "cloud-native",
@@ -316,14 +329,27 @@
   {
     "domain": "cloud-native",
     "domainLabel": "云原生",
+    "slug": "k8s-job-semantics",
+    "title": "K8s Job 的适用场景：任务粒度 = 资源申请单位",
+    "summary": "Job 的价值不是「任务短所以不用常驻」，而是「一次任务的资源申请、失败重试、生命周期、清理，正好等于 K8s 的一个原生原子单位」。 真正的判据只有一条：你的任务粒度，是不是天然等于一次资源申请？ 是 → Job；否 → 常驻服务 + 队列。",
+    "tags": [
+      "Kubernetes",
+      "调度",
+      "架构"
+    ],
+    "updated": "2026-12-06"
+  },
+  {
+    "domain": "cloud-native",
+    "domainLabel": "云原生",
     "slug": "k8s-label-vs-annotation",
     "title": "K8s Label 与 Annotation 之分",
     "summary": "Label = 资源对外暴露的身份证（可被 selector 查、可被控制器认领）；Annotation = 快递单上的备注（程序读配置/存状态，永不参与认领）。 边界本质：你愿不愿接受格式约束，来交换「资源可被选择/关联」这个能力。",
     "tags": [
-      "k8s",
+      "Kubernetes",
       "架构"
     ],
-    "updated": "2026-09-13"
+    "updated": "2026-12-06"
   },
   {
     "domain": "cloud-native",
@@ -332,11 +358,11 @@
     "title": "k8s Service 转发机制",
     "summary": "ClusterIP 是一块从未在网络上\"存在\"过的虚拟地址——它只存在于发起连接那台机器的内核规则里，由 kube-proxy 事先写好，负责把\"目标 = ClusterIP\"的包改写成\"目标 = 某个 Pod IP\"。转发按包进行，不看语义，也不记历史。",
     "tags": [
-      "k8s",
+      "Kubernetes",
       "网络",
       "架构"
     ],
-    "updated": "2026-11-14"
+    "updated": "2026-12-06"
   },
   {
     "domain": "cloud-native",
@@ -370,11 +396,11 @@
     "summary": "长连接穿过负载均衡/入口网关时，会撞上两个完全独立的问题：路由（这条连接该打到哪个实例）和寿命（这条连接能活多久）。归因时必须先分清是哪一类，否则会在错误的层上折腾。",
     "tags": [
       "网络",
-      "k8s",
+      "Kubernetes",
       "运维",
       "架构"
     ],
-    "updated": "2026-11-14"
+    "updated": "2026-12-06"
   },
   {
     "domain": "cloud-native",
@@ -459,10 +485,10 @@
     "title": "Volcano 调度器：gang 调度与多调度器机制",
     "summary": "K8s 调度器不必是唯一的：Volcano 通过 Pod 的 schedulerName 字段从默认调度器手里「认领」Pod，用「定时拍快照、内存统一决策」（乐观并发控制）和「Action 管做什么、Plugin 管怎么判断」的分离设计，让 gang、DRF、binpack 等批量调度策略自由组合，解决分布式训练多 Pod 协同调度的死锁问题。",
     "tags": [
-      "k8s",
+      "Kubernetes",
       "调度"
     ],
-    "updated": "2026-09-07"
+    "updated": "2026-12-06"
   },
   {
     "domain": "cloud-native",

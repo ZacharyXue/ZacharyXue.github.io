@@ -1,7 +1,7 @@
 ---
 title: GitLab Runner 自动扩缩拆解：三层职责与一个「无状态」设计
 date: 2026-10-10
-tags: [K8s, DevOps, GitLab, 架构, Go]
+tags: [Kubernetes, DevOps, GitLab, 架构, Go]
 description: 一个 CI job 进来，Runner 怎么决定要几台机器？拆开 Fleeting 插件架构的三层——taskscaler 规划、fleeting 库对账、插件翻译，讲透「回调其实是 gRPC 流」和「为什么插件可以无状态」这两个反直觉的设计取舍
 draft: false
 ---
