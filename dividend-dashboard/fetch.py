@@ -57,8 +57,10 @@ ASSETS = [
          etf_symbol="sz159545", vehicle="ETF 159545 / 联接 021457", note="ETF 价格做技术面；估值用天天基金 + 恒生月报"),
     dict(id="hk_soe_div", name="港股央企红利", group="港股红利", kind="csi", index_code="931722",
          vehicle="ETF 520900 / 联接 022719", note="中证官网日线 / PE / 股息率"),
-    dict(id="sp500", name="标普500", group="美股", kind="us", index_code="^GSPC",
+    dict(id="sp500", name="标普500", group="美股", kind="us", index_code="^GSPC", yahoo_symbol="%5EGSPC",
          vehicle="指数 ^GSPC", note="Yahoo 日线；无估值源"),
+    dict(id="ndx", name="纳斯达克100", group="美股", kind="us", index_code="^NDX", yahoo_symbol="%5ENDX",
+         vehicle="指数 ^NDX", note="Yahoo 日线；无估值源"),
     dict(id="sp100ew", name="标普100等权", group="美股", kind="fund_nav", index_code="SPOEXEUT",
          fund_code="519981", vehicle="519981（累计净值）", note="基金净值做技术面；无估值源"),
 ]
@@ -742,7 +744,7 @@ def main():
             fs = hshylv_factsheet()
             item.update(kl=kl, tt=tt, facts=fs)
         elif a["kind"] == "us":
-            item.update(kl=yahoo_kline("%5EGSPC", years=10))
+            item.update(kl=yahoo_kline(a.get("yahoo_symbol", "%5EGSPC"), years=10))
         elif a["kind"] == "fund_nav":
             item.update(nav=tt_nav_history(a["fund_code"]))
         raw_assets.append(item)
@@ -781,7 +783,7 @@ def main():
             rows = x["kl"]["rows"]
             tt = {"ok": False}; fs = {"ok": False}
             series = rows
-            data_note = "指数 ^GSPC（Yahoo）"
+            data_note = f"指数 {a['index_code']}（Yahoo）"
             amount_label = "成交量"
         else:
             rows = x["nav"]["rows"]
